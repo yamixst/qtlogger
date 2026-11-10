@@ -93,7 +93,7 @@ def main():
         file.write("// #define QTLOGGER_OSLOG\n")
         file.write("// #define QTLOGGER_ANDROIDLOG\n")
         file.write("// #define QTLOGGER_SYSLOG\n")
-        file.write("// #define QTLOGGER_JOURNAL\n")
+        file.write("// #define QTLOGGER_SDJOURNAL\n")
         file.write("\n")
         file.write("#define QTLOGGER_DECL_SPEC inline\n")
         file.write("\n")
