@@ -18,13 +18,10 @@ logging.basicConfig(
 root_dir = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "src", "qtlogger")
 )
-include_dir = ""
 included_files = set()
 
 
-def include_replace(match):
-    global include_dir
-
+def include_replace(match, include_dir):
     include_path = match.group(1)
 
     path = os.path.abspath(os.path.join(include_dir, include_path))
@@ -53,11 +50,10 @@ def process_includes(path):
     except IOError:
         return ""
 
-    global include_dir
     include_dir = os.path.dirname(path)
     content = re.sub(r"// SPDX.*", "", content)
     content = re.sub(r"// Copyright.*", "", content)
-    content = re.sub(r'#\s*include "([^"]+)"', include_replace, content)
+    content = re.sub(r'#\s*include "([^"]+)"', lambda m: include_replace(m, include_dir), content)
     return content
 
 
