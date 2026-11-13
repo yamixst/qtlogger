@@ -3,6 +3,7 @@
 # Copyright (C) 2024 Mikhail Yatsenko <mikhail.yatsenko@gmail.com>
 # SPDX-License-Identifier: MIT
 
+import argparse
 import glob
 import logging
 import os
@@ -58,6 +59,15 @@ def process_includes(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Generate the single-header qtlogger.h")
+    parser.add_argument(
+        "-o",
+        "--output",
+        default=os.path.join(root_dir, "..", "..", "qtlogger.h"),
+        help="Output file (default: qtlogger.h in the project root)",
+    )
+    args = parser.parse_args()
+
     sources = [os.path.join(root_dir, "qtlogger.h")]
     all_cpp = sorted(glob.glob(os.path.join(root_dir, "**", "*.cpp"), recursive=True))
     # Exclude build directory (contains CMake and moc-generated files)
@@ -73,8 +83,7 @@ def main():
     result_code = result_code.replace("#pragma once", "")
     result_code = re.sub(r"\n{3,}", "\n\n", result_code)
 
-    output_path = os.path.join(root_dir, "..", "..", "qtlogger.h")
-    with open(output_path, "w") as file:
+    with open(args.output, "w") as file:
         file.write("// Copyright (C) 2024 Mikhail Yatsenko <mikhail.yatsenko@gmail.com>\n")
         file.write("// SPDX-License-Identifier: MIT\n\n")
         file.write("// QtLogger - Advanced thread-safe logging library for Qt 5 & Qt 6.\n")
