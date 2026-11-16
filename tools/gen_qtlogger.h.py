@@ -87,7 +87,7 @@ def include_replace(match, parent_path, parent_conditions):
 
 
 def process_includes(path, conditions=()):
-    with open(path, "r") as file:
+    with open(path, "r", encoding="utf-8") as file:
         content = file.read()
 
     content = re.sub(r"// SPDX.*", "", content)
@@ -121,7 +121,7 @@ def main():
     result_code = result_code.replace("#pragma once", "")
     result_code = re.sub(r"\n{3,}", "\n\n", result_code)
 
-    with open(args.output, "w") as file:
+    with open(args.output, "w", encoding="utf-8") as file:
         file.write("// Copyright (C) 2024 Mikhail Yatsenko <mikhail.yatsenko@gmail.com>\n")
         file.write("// SPDX-License-Identifier: MIT\n\n")
         file.write("// QtLogger - Advanced thread-safe logging library for Qt 5 & Qt 6.\n")
