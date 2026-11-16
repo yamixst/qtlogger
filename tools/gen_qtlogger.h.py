@@ -8,6 +8,7 @@ import glob
 import logging
 import os
 import re
+import sys
 from datetime import datetime
 
 logging.basicConfig(
@@ -22,14 +23,15 @@ root_dir = os.path.abspath(
 included_files = set()
 
 
-def include_replace(match, include_dir):
+def include_replace(match, parent_path):
     include_path = match.group(1)
+    include_dir = os.path.dirname(parent_path)
 
     path = os.path.abspath(os.path.join(include_dir, include_path))
     if not os.path.exists(path):
         path = os.path.abspath(os.path.join(include_dir, "..", include_path))
     if not os.path.exists(path):
-        return match.group(0)
+        sys.exit(f"Error: {parent_path}: included file not found: {include_path}")
 
     if path in included_files:
         return ""
@@ -45,16 +47,12 @@ def include_replace(match, include_dir):
 
 
 def process_includes(path):
-    try:
-        with open(path, "r") as file:
-            content = file.read()
-    except IOError:
-        return ""
+    with open(path, "r") as file:
+        content = file.read()
 
-    include_dir = os.path.dirname(path)
     content = re.sub(r"// SPDX.*", "", content)
     content = re.sub(r"// Copyright.*", "", content)
-    content = re.sub(r'#\s*include "([^"]+)"', lambda m: include_replace(m, include_dir), content)
+    content = re.sub(r'#\s*include "([^"]+)"', lambda m: include_replace(m, path), content)
     return content
 
 
