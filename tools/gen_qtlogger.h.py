@@ -20,10 +20,39 @@ logging.basicConfig(
 root_dir = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "src", "qtlogger")
 )
-included_files = set()
+# Included file path -> preprocessor conditions of its first inclusion
+included_files = {}
+
+conditional_re = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b(.*)$", re.MULTILINE)
 
 
-def include_replace(match, parent_path):
+def normalize_condition(directive, expr):
+    expr = " ".join(expr.split("//")[0].split())
+    if directive == "ifdef":
+        return f"defined({expr})"
+    if directive == "ifndef":
+        return f"!defined({expr})"
+    match = re.fullmatch(r"defined\s*\(?\s*(\w+)\s*\)?", expr)
+    return f"defined({match.group(1)})" if match else expr
+
+
+def conditions_at(content, pos):
+    """Return the stack of preprocessor conditions open at pos in content"""
+    stack = []
+    for match in conditional_re.finditer(content, 0, pos):
+        directive, expr = match.group(1), match.group(2)
+        if directive in ("if", "ifdef", "ifndef"):
+            stack.append(normalize_condition(directive, expr))
+        elif directive == "elif" and stack:
+            stack[-1] += " | elif " + normalize_condition(directive, expr)
+        elif directive == "else" and stack:
+            stack[-1] += " | else"
+        elif directive == "endif" and stack:
+            stack.pop()
+    return tuple(stack)
+
+
+def include_replace(match, parent_path, parent_conditions):
     include_path = match.group(1)
     include_dir = os.path.dirname(parent_path)
 
@@ -33,26 +62,37 @@ def include_replace(match, parent_path):
     if not os.path.exists(path):
         sys.exit(f"Error: {parent_path}: included file not found: {include_path}")
 
+    conditions = parent_conditions + conditions_at(match.string, match.start())
+
     if path in included_files:
+        # The file is inlined only once, at its first inclusion. If that one is under
+        # a condition that doesn't hold here, the content may be missing at this point.
+        first = included_files[path]
+        if first is not None and conditions[: len(first)] != first:
+            logging.warning(
+                f"{path} is first included under '{' && '.join(first)}', "
+                f"but {parent_path} includes it under '{' && '.join(conditions) or 'no condition'}'"
+            )
+            included_files[path] = None  # warn once per file
         return ""
 
-    included_files.add(path)
+    included_files[path] = conditions
 
     logging.info("include " + path)
 
     content = f"\n// {os.path.basename(path)}\n"
-    content += process_includes(path)
+    content += process_includes(path, conditions)
     content += f"\n// end {os.path.basename(path)}\n"
     return content
 
 
-def process_includes(path):
+def process_includes(path, conditions=()):
     with open(path, "r") as file:
         content = file.read()
 
     content = re.sub(r"// SPDX.*", "", content)
     content = re.sub(r"// Copyright.*", "", content)
-    content = re.sub(r'#\s*include "([^"]+)"', lambda m: include_replace(m, path), content)
+    content = re.sub(r'#\s*include "([^"]+)"', lambda m: include_replace(m, path, conditions), content)
     return content
 
 
