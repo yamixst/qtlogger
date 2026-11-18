@@ -90,8 +90,8 @@ def process_includes(path, conditions=()):
     with open(path, "r", encoding="utf-8") as file:
         content = file.read()
 
-    content = re.sub(r"// SPDX.*", "", content)
-    content = re.sub(r"// Copyright.*", "", content)
+    content = re.sub(r"^// SPDX.*$", "", content, flags=re.MULTILINE)
+    content = re.sub(r"^// Copyright.*$", "", content, flags=re.MULTILINE)
     content = re.sub(r'#\s*include "([^"]+)"', lambda m: include_replace(m, path, conditions), content)
     return content
 
