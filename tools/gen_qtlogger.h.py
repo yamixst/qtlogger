@@ -109,7 +109,7 @@ def main():
     sources = [os.path.join(root_dir, "qtlogger.h")]
     all_cpp = sorted(glob.glob(os.path.join(root_dir, "**", "*.cpp"), recursive=True))
     # Exclude build directory (contains CMake and moc-generated files)
-    sources += [f for f in all_cpp if "/build/" not in f and not f.endswith("/build")]
+    sources += [f for f in all_cpp if "build" not in os.path.relpath(f, root_dir).split(os.sep)]
 
     result_code = []
     for path in sources:
