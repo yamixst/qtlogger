@@ -5,12 +5,14 @@
 
 #include <QSharedPointer>
 
-#if defined(QTLOGGER_ANDROIDLOG)
+#include "stderrsink.h"
+
+#ifdef QTLOGGER_ANDROIDLOG
 #    include "androidlogsink.h"
-#elif defined(QTLOGGER_OSLOG)
+#endif
+
+#ifdef QTLOGGER_OSLOG
 #    include "oslogsink.h"
-#else
-#    include "stderrsink.h"
 #endif
 
 namespace QtLogger {

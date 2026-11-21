@@ -4,6 +4,10 @@ All notable changes to QtLogger will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Header-only mode failed to compile with `QTLOGGER_ANDROIDLOG` or `QTLOGGER_OSLOG` defined
+
 ## [0.11.2]
 
 ### Fixed
