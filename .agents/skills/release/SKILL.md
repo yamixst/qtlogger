@@ -1,13 +1,13 @@
 ---
 name: release
-description: Prepare a qtlogger release - fill the Unreleased section of docs/CHANGELOG.md from commits since the last tag, then run tools/bump_version.py to bump the version, regenerate qtlogger.h, commit and tag. Use when the user asks to make a release, cut a version, or bump the version.
+description: Prepare a qtlogger release - fill the Unreleased section of CHANGELOG.md from commits since the last tag, then run tools/bump_version.py to bump the version, regenerate qtlogger.h, commit and tag. Use when the user asks to make a release, cut a version, or bump the version.
 ---
 
 # Release qtlogger
 
 A release is one commit `Release vX.Y.Z` with three files and an annotated tag `vX.Y.Z`:
 
-- `docs/CHANGELOG.md` - the `## [Unreleased]` section becomes `## [X.Y.Z]`
+- `CHANGELOG.md` - the `## [Unreleased]` section becomes `## [X.Y.Z]`
 - `src/qtlogger/version.h` - `QTLOGGER_VERSION`
 - `qtlogger.h` - the generated single header
 
@@ -25,7 +25,7 @@ git rev-parse --abbrev-ref HEAD
 git describe --tags --abbrev=0
 ```
 
-- The working tree must be clean, except for `docs/CHANGELOG.md`. Otherwise stop and ask the user what to do with the changes.
+- The working tree must be clean, except for `CHANGELOG.md`. Otherwise stop and ask the user what to do with the changes.
 - Releases are made from `main`. If on another branch, ask before continuing.
 - Pull the latest `main` if the user hasn't said otherwise: `git pull --ff-only`.
 
@@ -37,7 +37,7 @@ git log --no-merges --format='%h %s%n%b' $(git describe --tags --abbrev=0)..HEAD
 
 For commits that are unclear from the message, look at `git show --stat <sha>` or the diff. Commits that close issues or PRs (`Fixes #N`, `(#N)`) can be checked with `gh issue view N` / `gh pr view N`.
 
-### 3. Fill `## [Unreleased]` in `docs/CHANGELOG.md`
+### 3. Fill `## [Unreleased]` in `CHANGELOG.md`
 
 Read the file first and follow the style of the existing entries:
 
@@ -67,7 +67,7 @@ Show the final `## [Unreleased]` section, the current version and the proposed n
 python3 tools/bump_version.py -z   # or -y / -x
 ```
 
-Do not commit `docs/CHANGELOG.md` beforehand: the script includes it in the release commit.
+Do not commit `CHANGELOG.md` beforehand: the script includes it in the release commit.
 
 If the script fails, it rolls back `version.h` and `qtlogger.h` and keeps the changelog text. Report the error, fix the cause and run it again. Don't redo its steps by hand.
 

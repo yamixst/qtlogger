@@ -11,7 +11,7 @@ import sys
 
 VERSION_FILE = os.path.join("src", "qtlogger", "version.h")
 HEADER_FILE = "qtlogger.h"
-CHANGELOG_FILE = os.path.join("docs", "CHANGELOG.md")
+CHANGELOG_FILE = "CHANGELOG.md"
 
 VERSION_RE = r"#define QTLOGGER_VERSION (\d+)\.(\d+)\.(\d+)$"
 UNRELEASED_RE = r"^## \[Unreleased\][ \t]*$"
@@ -102,7 +102,7 @@ def check_preconditions(tag_name):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Release qtlogger: move the Unreleased section of docs/CHANGELOG.md under the new "
+        description="Release qtlogger: move the Unreleased section of CHANGELOG.md under the new "
         "version, bump version.h, regenerate qtlogger.h, commit and tag"
     )
     parser.add_argument("-x", "--major", action="store_true", help="Bump major version")

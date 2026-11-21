@@ -273,7 +273,7 @@ Full documentation is available in the [docs/](docs/) directory:
   - [Filters](docs/api/filters.md) — Level, Category, RegExp, and Duplicate filters
   - [Attribute Handlers](docs/api/attributes.md) — Custom attributes, AppInfo, HostInfo, SeqNumber
 - **[Advanced Usage](docs/advanced.md)** — Async logging, thread safety, custom handlers
-- **[Changelog](docs/CHANGELOG.md)** — Version history
+- **[Changelog](CHANGELOG.md)** — Version history
 
 Examples are available in the [examples/](examples/) directory.
 
