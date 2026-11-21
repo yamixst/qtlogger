@@ -10,12 +10,6 @@ import os
 import re
 import sys
 
-logging.basicConfig(
-    level=logging.DEBUG,
-    format="%(asctime)s %(levelname)s: %(message)s",
-    handlers=[logging.StreamHandler()],
-)
-
 root_dir = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "src", "qtlogger")
 )
@@ -106,7 +100,13 @@ def main():
         default=os.path.join(root_dir, "..", "..", "qtlogger.h"),
         help="Output file (default: qtlogger.h in the project root)",
     )
+    parser.add_argument("-v", "--verbose", action="store_true", help="Log every processed file")
     args = parser.parse_args()
+
+    logging.basicConfig(
+        level=logging.INFO if args.verbose else logging.WARNING,
+        format="%(levelname)s: %(message)s",
+    )
 
     sources = [os.path.join(root_dir, "qtlogger.h")]
     all_cpp = sorted(glob.glob(os.path.join(root_dir, "**", "*.cpp"), recursive=True))
