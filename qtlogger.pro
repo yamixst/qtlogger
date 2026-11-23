@@ -3,17 +3,9 @@
 
 TEMPLATE = subdirs
 
-CONFIG += qtlogger_no_tests
-# CONFIG += qtlogger_no_examples
-
 SUBDIRS += src
 
-!qtlogger_no_tests {
-    SUBDIRS += tests
-    tests.depends = src
-}
-
-!qtlogger_no_examples {
+qtlogger_examples:!qtlogger_no_examples {
     SUBDIRS += examples
     examples.depends = src
 }

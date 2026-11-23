@@ -8,10 +8,12 @@
 #
 # src/src.pro:
 # include(../3rdparty/qtlogger/qtlogger_link.pri)
+# Pass optional settings such as qtlogger_library and qtlogger_network
+# to both the QtLogger project and the application project.
 
 CONFIG += c++17
 
-qtlogger_static {
+!CONFIG(qtlogger_library, qtlogger_static|qtlogger_library) {
     DEFINES *= QTLOGGER_STATIC
 }
 
@@ -45,11 +47,10 @@ isEmpty(QTLOGGER_TARGET) {
 }
 
 isEmpty(QTLOGGER_TARGET_FILE_NAME) {
-    qtlogger_static {
-        QTLOGGER_TARGET_FILE_NAME = $${QMAKE_PREFIX_STATICLIB}$${QTLOGGER_TARGET}.$${QMAKE_EXTENSION_STATICLIB}
-    }
-    else {
+    CONFIG(qtlogger_library, qtlogger_static|qtlogger_library) {
         QTLOGGER_TARGET_FILE_NAME = $${QMAKE_PREFIX_SHLIB}$${QTLOGGER_TARGET}.$${QMAKE_EXTENSION_SHLIB}
+    } else {
+        QTLOGGER_TARGET_FILE_NAME = $${QMAKE_PREFIX_STATICLIB}$${QTLOGGER_TARGET}.$${QMAKE_EXTENSION_STATICLIB}
     }
 }
 
@@ -64,4 +65,8 @@ INCLUDEPATH += $$PWD/src
 
 PRE_TARGETDEPS += $$QTLOGGER_OUT_FILE
 
-LIBS += -L$$QTLOGGER_OUT_PWD -l$$QTLOGGER_TARGET
+CONFIG(qtlogger_library, qtlogger_static|qtlogger_library) {
+    LIBS += -L$$QTLOGGER_OUT_PWD -l$$QTLOGGER_TARGET
+} else {
+    LIBS += $$quote($$QTLOGGER_OUT_FILE)
+}

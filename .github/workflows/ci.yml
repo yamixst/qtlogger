@@ -20,6 +20,7 @@ jobs:
           sudo apt-get install -y \
             cmake \
             ninja-build \
+            qmake6 \
             qt6-base-dev \
             qt6-base-dev-tools
 
@@ -36,3 +37,11 @@ jobs:
       - name: Run tests
         run: |
           ctest --test-dir build --output-on-failure
+
+      - name: Build qmake examples
+        run: |
+          mkdir build-qmake
+          cd build-qmake
+          qmake6 -recursive "$GITHUB_WORKSPACE/qtlogger.pro" \
+            "CONFIG+=qtlogger_examples qtlogger_network"
+          make -j"$(nproc)"

@@ -3,7 +3,7 @@
 
 CONFIG += c++17
 
-!qtlogger_library {
+!CONFIG(qtlogger_library, qtlogger_static|qtlogger_library) {
     DEFINES *= QTLOGGER_STATIC
 }
 

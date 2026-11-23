@@ -7,6 +7,8 @@ SUBDIRS += one_line_config \
            simple_config \
            config_from_file \
            pattern_formatter \
-           file_rotation \
-           sentry_example \
-           telegram_bot
+           file_rotation
+
+qtlogger_network {
+    SUBDIRS += sentry_example telegram_bot
+}
