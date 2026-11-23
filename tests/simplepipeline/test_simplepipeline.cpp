@@ -262,8 +262,7 @@ void TestSimplePipeline::testAddHostInfo()
     LogMessage msg(QtDebugMsg, QMessageLogContext(), "test message");
     m_pipeline->process(msg);
     
-    // Should add host-related attributes
-    QVERIFY(msg.hasAttribute("hostName") || msg.hasAttribute("domainName"));
+    QVERIFY(msg.hasAttribute("host_name"));
 }
 #endif
 
