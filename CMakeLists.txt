@@ -4,8 +4,8 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/QtLoggerVersion.cmake")
 
 project(qtlogger VERSION ${QTLOGGER_PROJECT_VERSION} LANGUAGES CXX)
 
-option(QTLOGGER_NO_EXAMPLES "Disable building examples" OFF)
-option(QTLOGGER_NO_TESTS "Disable building tests" OFF)
+option(QTLOGGER_NO_EXAMPLES "Disable building examples" ON)
+option(QTLOGGER_NO_TESTS "Disable building tests" ON)
 
 option(QTLOGGER_LIBRARY "Build qtlogger as shared library" OFF)
 option(QTLOGGER_DEBUG_OUTPUT "Enable qtlogger debug output" OFF)

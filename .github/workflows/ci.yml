@@ -27,8 +27,9 @@ jobs:
       - name: Configure CMake
         run: |
           cmake -S . -B build -G Ninja \
-            -DQTLOGGER_NO_EXAMPLES=ON \
-            -DQTLOGGER_NO_TESTS=OFF
+            -DQTLOGGER_NO_EXAMPLES=OFF \
+            -DQTLOGGER_NO_TESTS=OFF \
+            -DQTLOGGER_NETWORK=ON
 
       - name: Build
         run: |

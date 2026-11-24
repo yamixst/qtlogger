@@ -55,8 +55,7 @@ jobs:
         run: |
           cmake -S . -B "${BUILD_DIR}" -G Ninja \
             -DQTLOGGER_NO_EXAMPLES=ON \
-            -DQTLOGGER_NO_TESTS=ON \
-            -DQTLOGGER_LIBRARY=ON
+            -DQTLOGGER_NO_TESTS=ON
 
       - name: Build release package
         run: |
