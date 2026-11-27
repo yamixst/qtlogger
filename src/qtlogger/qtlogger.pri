@@ -55,6 +55,7 @@ unix:!android {
 
 qtlogger_journal {
     DEFINES *= QTLOGGER_SDJOURNAL
+    LIBS += -lsystemd
     SOURCES += $$PWD/sinks/sdjournalsink.cpp
     HEADERS += $$PWD/sinks/sdjournalsink.h
 }

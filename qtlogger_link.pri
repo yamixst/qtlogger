@@ -38,10 +38,6 @@ unix:!android {
     DEFINES *= QTLOGGER_SYSLOG
 }
 
-qtlogger_journal {
-    DEFINES *= QTLOGGER_SDJOURNAL
-}
-
 isEmpty(QTLOGGER_TARGET) {
     QTLOGGER_TARGET = qtlogger
 }
@@ -69,4 +65,10 @@ CONFIG(qtlogger_library, qtlogger_static|qtlogger_library) {
     LIBS += -L$$QTLOGGER_OUT_PWD -l$$QTLOGGER_TARGET
 } else {
     LIBS += $$quote($$QTLOGGER_OUT_FILE)
+}
+
+qtlogger_journal {
+    DEFINES *= QTLOGGER_SDJOURNAL
+    # The static QtLogger archive must precede libsystemd on the link line.
+    LIBS += -lsystemd
 }
