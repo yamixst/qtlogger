@@ -7,8 +7,13 @@ SUBDIRS += one_line_config \
            simple_config \
            config_from_file \
            pattern_formatter \
+           colored_output \
            file_rotation
 
-qtlogger_network {
-    SUBDIRS += sentry_example telegram_bot
+!qtlogger_no_thread {
+    SUBDIRS += demo_showcase
+
+    qtlogger_network {
+        SUBDIRS += sentry_example telegram_bot
+    }
 }
