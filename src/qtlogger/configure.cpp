@@ -8,6 +8,8 @@
 #include <QUrl>
 #include <QtCore/QtGlobal>
 
+#include <iostream>
+
 #include "filters/categoryfilter.h"
 #include "filters/regexpfilter.h"
 #include "formatters/functionformatter.h"
