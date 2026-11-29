@@ -53,7 +53,13 @@ HttpSink::~HttpSink()
 QTLOGGER_DECL_SPEC
 void HttpSink::send(const LogMessage &lmsg)
 {
-    if (!Logger::instance()->ownThreadIsRunning()) {
+#ifndef QTLOGGER_NO_THREAD
+    const auto ownThreadIsRunning = Logger::instance()->ownThreadIsRunning();
+#else
+    constexpr auto ownThreadIsRunning = false;
+#endif
+
+    if (!ownThreadIsRunning) {
         if (!m_manager.isNull() && !m_manager->property("activeReply").isValid())
             m_manager->deleteLater();
         m_manager = new QNetworkAccessManager();
@@ -68,7 +74,7 @@ void HttpSink::send(const LogMessage &lmsg)
 
     QObject::connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
 
-    if (!Logger::instance()->ownThreadIsRunning()) {
+    if (!ownThreadIsRunning) {
         m_manager->setProperty("activeReply", QVariant::fromValue(reply));
         QObject::connect(reply, &QNetworkReply::finished, m_manager, &QObject::deleteLater);
     }
