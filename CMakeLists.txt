@@ -11,7 +11,7 @@ option(QTLOGGER_LIBRARY "Build qtlogger as shared library" OFF)
 option(QTLOGGER_DEBUG_OUTPUT "Enable qtlogger debug output" OFF)
 option(QTLOGGER_NO_THREAD "Disable qtlogger threading support" OFF)
 option(QTLOGGER_NETWORK "Enable qtlogger network support" OFF)
-option(QTLOGGER_JOURNAL "Enable qtlogger systemd journal support" OFF)
+option(QTLOGGER_SDJOURNAL "Enable qtlogger systemd journal support" OFF)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_CXX_STANDARD 17)

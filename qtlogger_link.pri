@@ -67,7 +67,7 @@ CONFIG(qtlogger_library, qtlogger_static|qtlogger_library) {
     LIBS += $$quote($$QTLOGGER_OUT_FILE)
 }
 
-qtlogger_journal {
+qtlogger_sdjournal {
     DEFINES *= QTLOGGER_SDJOURNAL
     # The static QtLogger archive must precede libsystemd on the link line.
     LIBS += -lsystemd

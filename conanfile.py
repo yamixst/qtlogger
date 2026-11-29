@@ -99,7 +99,7 @@ class QtLoggerConan(ConanFile):
         tc.variables["QTLOGGER_LIBRARY"] = self.options.shared
         tc.variables["QTLOGGER_NETWORK"] = self.options.with_network
         tc.variables["QTLOGGER_NO_THREAD"] = not self.options.with_thread
-        tc.variables["QTLOGGER_JOURNAL"] = self.options.with_journal
+        tc.variables["QTLOGGER_SDJOURNAL"] = self.options.with_journal
         tc.generate()
 
         deps = CMakeDeps(self)
