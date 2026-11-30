@@ -5021,13 +5021,12 @@ void SdJournalSink::send(const LogMessage &lmsg)
 
     const auto &file = QByteArrayLiteral("CODE_FILE=") + QByteArray(lmsg.file());
     const auto &line = QByteArrayLiteral("CODE_LINE=") + QByteArray::number(lmsg.line());
+    const auto function = lmsg.function() ? lmsg.function() : "";
+    const auto category = lmsg.category() ? lmsg.category() : "";
 
-    sd_journal_print_with_location(priority, file.constData(), line.constData(), lmsg.function(),
-                                   "%s", qPrintable(lmsg.formattedMessage()));
-
-    sd_journal_send_with_location(file.constData(), line.constData(), lmsg.function(), "%s",
+    sd_journal_send_with_location(file.constData(), line.constData(), function, "MESSAGE=%s",
                                   qPrintable(lmsg.formattedMessage()), "PRIORITY=%i", priority,
-                                  "CATEGORY=%s", lmsg.category(), NULL);
+                                  "CATEGORY=%s", category, nullptr);
 }
 
 } // namespace QtLogger
