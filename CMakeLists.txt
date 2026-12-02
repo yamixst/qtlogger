@@ -4,8 +4,8 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/QtLoggerVersion.cmake")
 
 project(qtlogger VERSION ${QTLOGGER_PROJECT_VERSION} LANGUAGES CXX)
 
-option(QTLOGGER_NO_EXAMPLES "Disable building examples" ON)
-option(QTLOGGER_NO_TESTS "Disable building tests" ON)
+option(QTLOGGER_EXAMPLES "Build examples" OFF)
+option(QTLOGGER_TESTS "Build tests" OFF)
 
 option(QTLOGGER_LIBRARY "Build qtlogger as shared library" OFF)
 option(QTLOGGER_DEBUG_OUTPUT "Enable qtlogger debug output" OFF)
@@ -20,11 +20,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core)
 set(QT_COMPONENTS Core)
 
-if(NOT QTLOGGER_NO_EXAMPLES)
+if(QTLOGGER_EXAMPLES)
     list(APPEND QT_COMPONENTS Concurrent)
 endif()
 
-if(NOT QTLOGGER_NO_TESTS)
+if(QTLOGGER_TESTS)
     list(APPEND QT_COMPONENTS Test)
 endif()
 
@@ -36,11 +36,11 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS ${QT_COMPONENTS})
 
 add_subdirectory(src/qtlogger)
 
-if(NOT QTLOGGER_NO_EXAMPLES)
+if(QTLOGGER_EXAMPLES)
     add_subdirectory(examples)
 endif()
 
-if(NOT QTLOGGER_NO_TESTS)
+if(QTLOGGER_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()

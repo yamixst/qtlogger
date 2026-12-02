@@ -54,8 +54,8 @@ jobs:
       - name: Configure CMake
         run: |
           cmake -S . -B "${BUILD_DIR}" -G Ninja \
-            -DQTLOGGER_NO_EXAMPLES=ON \
-            -DQTLOGGER_NO_TESTS=ON
+            -DQTLOGGER_EXAMPLES=OFF \
+            -DQTLOGGER_TESTS=OFF
 
       - name: Build release package
         run: |

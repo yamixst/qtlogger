@@ -94,8 +94,8 @@ class QtLoggerConan(ConanFile):
 
     def generate(self):
         tc = CMakeToolchain(self)
-        tc.variables["QTLOGGER_NO_EXAMPLES"] = True
-        tc.variables["QTLOGGER_NO_TESTS"] = True
+        tc.variables["QTLOGGER_EXAMPLES"] = False
+        tc.variables["QTLOGGER_TESTS"] = False
         tc.variables["QTLOGGER_LIBRARY"] = self.options.shared
         tc.variables["QTLOGGER_NETWORK"] = self.options.with_network
         tc.variables["QTLOGGER_NO_THREAD"] = not self.options.with_thread
