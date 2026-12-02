@@ -346,24 +346,8 @@ void TestPatternFormatter::testPatternFormatterWithQThreadPtr()
     PatternFormatter formatter(pattern);
 
     auto msg = MockLogMessage::create(QtDebugMsg, "Thread pointer test");
-    QString formatted = formatter.format(msg);
-
-    QVERIFY(!formatted.isEmpty());
-    QVERIFY(formatted.contains("Thread pointer test"));
-    QVERIFY(formatted.contains("Thread: 0x"));
-
-    // Extract the thread pointer and verify it's a valid hex number
-    QRegularExpression re("Thread: (0x[0-9a-fA-F]+)");
-    QRegularExpressionMatch match = re.match(formatted);
-    QVERIFY(match.hasMatch());
-
-    QString ptrStr = match.captured(1);
-    QVERIFY(ptrStr.startsWith("0x"));
-    
-    bool ok = false;
-    quintptr ptrValue = ptrStr.mid(2).toULongLong(&ok, 16);
-    QVERIFY(ok);
-    QVERIFY(ptrValue != 0);  // Thread pointer should not be null
+    QCOMPARE(formatter.format(msg),
+             QStringLiteral("Thread: 0x%1 - Thread pointer test").arg(msg.qthreadptr(), 0, 16));
 }
 
 void TestPatternFormatter::testPatternFormatterWithOptionalAttribute()

@@ -89,7 +89,6 @@ void TestLogMessage::testParameterizedConstructor()
     
     // System attributes should be set automatically
     QVERIFY(!msg.time().isNull());
-    QVERIFY(msg.threadId() != 0);
 }
 
 void TestLogMessage::testCopyConstructor()
@@ -188,8 +187,11 @@ void TestLogMessage::testThreadId()
     auto context = Test::MockContext::create();
     LogMessage msg(QtDebugMsg, context, "test");
     
-    auto currentThreadId = reinterpret_cast<quint64>(QThread::currentThreadId());
-    QCOMPARE(msg.threadId(), currentThreadId);
+#ifdef QTLOGGER_NO_THREAD
+    QCOMPARE(msg.threadId(), quint64(0));
+#else
+    QCOMPARE(msg.threadId(), reinterpret_cast<quint64>(QThread::currentThreadId()));
+#endif
 }
 
 void TestLogMessage::testFormattedMessage()
@@ -314,14 +316,15 @@ void TestLogMessage::testAllAttributes()
     QCOMPARE(allAttrs["function"].toString(), QString("func"));
     QCOMPARE(allAttrs["category"].toString(), QString("cat"));
     QVERIFY(allAttrs.contains("time"));
+#ifdef QTLOGGER_NO_THREAD
+    QVERIFY(!allAttrs.contains("threadId"));
+#else
     QVERIFY(allAttrs.contains("threadId"));
+#endif
     
     // Check custom attributes
     QCOMPARE(allAttrs["custom1"].toString(), QString("value1"));
     QCOMPARE(allAttrs["custom2"].toInt(), 42);
-    
-    // Should have at least 9 attributes (7 system + 2 custom)
-    QVERIFY(allAttrs.size() >= 9);
 }
 
 void TestLogMessage::testEmptyMessage()
