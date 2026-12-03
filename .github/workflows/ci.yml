@@ -44,5 +44,5 @@ jobs:
           mkdir build-qmake
           cd build-qmake
           qmake6 -recursive "$GITHUB_WORKSPACE/qtlogger.pro" \
-            "CONFIG+=QTLOGGER_EXAMPLES qtlogger_network"
+            "CONFIG+=qtlogger_examples qtlogger_network"
           make -j"$(nproc)"
