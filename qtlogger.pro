@@ -5,7 +5,7 @@ TEMPLATE = subdirs
 
 SUBDIRS += src
 
-qtlogger_examples:!qtlogger_no_examples {
+QTLOGGER_EXAMPLES {
     SUBDIRS += examples
     examples.depends = src
 }
