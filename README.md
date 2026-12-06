@@ -82,6 +82,8 @@ Include the QtLogger `.pri` file in your `.pro` file:
 include(path/to/qtlogger/qtlogger_link.pri)
 ```
 
+See the [build options](docs/getting_started.md#build-options) for CMake and qmake flags and standalone build commands.
+
 ## More examples
 
 ### Formatted logging with file rotation

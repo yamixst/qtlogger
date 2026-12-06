@@ -12,6 +12,7 @@ This guide will help you integrate QtLogger into your Qt project and get logging
   - [Option 1: Header-Only (Simplest)](#option-1-header-only-simplest)
   - [Option 2: CMake](#option-2-cmake)
   - [Option 3: qmake](#option-3-qmake)
+- [Build Options](#build-options)
 - [Hello World](#hello-world)
 - [Preprocessor Macros](#preprocessor-macros)
 - [Next Steps](#next-steps)
@@ -52,6 +53,52 @@ For qmake projects, include the QtLogger `.pri` file in your `.pro` file:
 # In your project's .pro file
 include(path/to/qtlogger/qtlogger_link.pri)
 ```
+
+---
+
+## Build Options
+
+By default, both build systems build a static library with threading support. CMake options default to `OFF`. Enable CMake options with `-DNAME=ON` and qmake options with `CONFIG+=name`.
+
+| Effect | CMake option | qmake `CONFIG` flag |
+| --- | --- | --- |
+| Build the examples | `QTLOGGER_EXAMPLES` | `qtlogger_examples` |
+| Build the tests | `QTLOGGER_TESTS` | — |
+| Build a shared library | `QTLOGGER_LIBRARY` | `qtlogger_library` |
+| Enable QtLogger debug output | `QTLOGGER_DEBUG_OUTPUT` | `qtlogger_debug_output` |
+| Disable threading support | `QTLOGGER_NO_THREAD` | `qtlogger_no_thread` |
+| Enable network support for `HttpSink` and `HostInfoAttrs` | `QTLOGGER_NETWORK` | `qtlogger_network` |
+| Enable `SdJournalSink` on Linux (requires `libsystemd`) | `QTLOGGER_SDJOURNAL` | `qtlogger_sdjournal` |
+
+Use `qtlogger_static` to explicitly select a static library in qmake. When both library flags are present, the last one in `CONFIG` takes precedence.
+
+### Build with CMake
+
+From the repository root, configure and build with examples, tests, and network support enabled.
+
+```bash
+cmake -S . -B build \
+    -DQTLOGGER_EXAMPLES=ON \
+    -DQTLOGGER_TESTS=ON \
+    -DQTLOGGER_NETWORK=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Pass `-DCMAKE_PREFIX_PATH=/path/to/qt` to point CMake at a specific Qt installation. The configuration output shows the Qt version, the selected Qt CMake package directory, and the effective QtLogger options.
+
+### Build with qmake
+
+From the repository root, configure and build with examples and network support enabled.
+
+```bash
+mkdir -p build-qmake
+cd build-qmake
+qmake -recursive ../qtlogger.pro "CONFIG+=qtlogger_examples qtlogger_network"
+make
+```
+
+Run the `qmake` executable from the Qt installation you want to use. Some Qt 6 packages name it `qmake6`. The configuration output shows the Qt version, installation prefix, and effective QtLogger options.
 
 ---
 
