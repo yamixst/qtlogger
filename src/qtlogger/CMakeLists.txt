@@ -27,6 +27,25 @@ endif()
 
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS ${QT_COMPONENTS})
 
+message(STATUS "QtLogger Qt ${Qt${QT_VERSION_MAJOR}_VERSION} from ${Qt${QT_VERSION_MAJOR}_DIR}")
+foreach(option IN ITEMS
+    QTLOGGER_EXAMPLES
+    QTLOGGER_TESTS
+    QTLOGGER_LIBRARY
+    QTLOGGER_DEBUG_OUTPUT
+    QTLOGGER_NO_THREAD
+    QTLOGGER_NETWORK
+    QTLOGGER_SDJOURNAL
+)
+    if(DEFINED ${option})
+        if(${option})
+            message(STATUS "  ${option}=ON")
+        else()
+            message(STATUS "  ${option}=OFF")
+        endif()
+    endif()
+endforeach()
+
 set(QTLOGGER_SOURCES
     attrhandlers/appinfoattrs.cpp
     attrhandlers/appuuidattr.cpp
