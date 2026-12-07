@@ -7,8 +7,8 @@ CONFIG += c++17
     DEFINES *= QTLOGGER_STATIC
 }
 
-qtlogger_debug_output {
-    DEFINES *= QTLOGGER_DEBUG
+qtlogger_internal_debug {
+    DEFINES *= QTLOGGER_INTERNAL_DEBUG
 }
 
 qtlogger_no_thread {

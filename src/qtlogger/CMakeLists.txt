@@ -13,7 +13,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(QTLOGGER_LIBRARY "Build as shared library" OFF)
-option(QTLOGGER_DEBUG_OUTPUT "Enable debug output" OFF)
+option(QTLOGGER_INTERNAL_DEBUG "Enable internal QtLogger diagnostics" OFF)
 option(QTLOGGER_NO_THREAD "Disable threading support" OFF)
 option(QTLOGGER_NETWORK "Enable network support" OFF)
 option(QTLOGGER_SDJOURNAL "Enable systemd journal support" OFF)
@@ -32,7 +32,7 @@ foreach(option IN ITEMS
     QTLOGGER_EXAMPLES
     QTLOGGER_TESTS
     QTLOGGER_LIBRARY
-    QTLOGGER_DEBUG_OUTPUT
+    QTLOGGER_INTERNAL_DEBUG
     QTLOGGER_NO_THREAD
     QTLOGGER_NETWORK
     QTLOGGER_SDJOURNAL
@@ -181,8 +181,8 @@ if(NOT QTLOGGER_LIBRARY)
     target_compile_definitions(qtlogger PUBLIC QTLOGGER_STATIC)
 endif()
 
-if(QTLOGGER_DEBUG_OUTPUT)
-    target_compile_definitions(qtlogger PRIVATE QTLOGGER_DEBUG)
+if(QTLOGGER_INTERNAL_DEBUG)
+    target_compile_definitions(qtlogger PRIVATE QTLOGGER_INTERNAL_DEBUG)
 endif()
 
 if(QTLOGGER_NO_THREAD)

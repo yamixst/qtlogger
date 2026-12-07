@@ -97,7 +97,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
 
     const auto filterRules = settings.value(group + QStringLiteral("/filter_rules")).toString();
     if (!filterRules.isEmpty()) {
-#ifdef QTLOGGER_DEBUG
+#ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: filterRules: " << filterRules.toStdString() << std::endl;
 #endif
         *pipeline << CategoryFilterPtr::create(filterRules);
@@ -105,7 +105,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
 
     const auto regExpFilter = settings.value(group + QStringLiteral("/regexp_filter")).toString();
     if (!regExpFilter.isEmpty()) {
-#ifdef QTLOGGER_DEBUG
+#ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: filter: " << regExpFilter.toStdString() << std::endl;
 #endif
         *pipeline << RegExpFilterPtr::create(regExpFilter);
@@ -114,7 +114,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
     const auto messagePattern =
             settings.value(group + QStringLiteral("/message_pattern")).toString();
     if (!messagePattern.isEmpty()) {
-#ifdef QTLOGGER_DEBUG
+#ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: messagePattern: " << messagePattern.toStdString() << std::endl;
 #endif
         *pipeline << PatternFormatterPtr::create(messagePattern);
@@ -126,7 +126,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
     const auto stdoutColor =
             settings.value(group + QStringLiteral("/stdout_color"), false).toBool();
     if (stdoutSink || stdoutColor) {
-#ifdef QTLOGGER_DEBUG
+#ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: stdout (color=" << stdoutColor << ")" << std::endl;
 #endif
         *pipeline << StdOutSinkPtr::create(stdoutColor ? ColorMode::Auto : ColorMode::Never);
@@ -136,14 +136,14 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
     const auto stderrColor =
             settings.value(group + QStringLiteral("/stderr_color"), false).toBool();
     if (stderrSink || stderrColor) {
-#ifdef QTLOGGER_DEBUG
+#ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: stderr (color=" << stderrColor << ")" << std::endl;
 #endif
         *pipeline << StdErrSinkPtr::create(stderrColor ? ColorMode::Auto : ColorMode::Never);
     }
 
     if (settings.value(group + QStringLiteral("/platform_std_log"), true).toBool()) {
-#ifdef QTLOGGER_DEBUG
+#ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: platform_std_log" << std::endl;
 #endif
         *pipeline << PlatformStdSinkPtr::create();
@@ -152,7 +152,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
 #ifdef QTLOGGER_SYSLOG
     const auto syslogIdent = settings.value(group + QStringLiteral("/syslog_ident")).toString();
     if (!syslogIdent.isEmpty()) {
-#    ifdef QTLOGGER_DEBUG
+#    ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: syslogIdent: " << syslogIdent.toStdString() << std::endl;
 #    endif
         *pipeline << SyslogSinkPtr::create(syslogIdent);
@@ -161,7 +161,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
 
 #ifdef QTLOGGER_SDJOURNAL
     if (settings.value(group + QStringLiteral("/sdjournal"), false).toBool()) {
-#    ifdef QTLOGGER_DEBUG
+#    ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: sd-journal" << std::endl;
 #    endif
         *pipeline << SdJournalSinkPtr::create();
@@ -187,7 +187,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
         const auto compress =
                 settings.value(group + QStringLiteral("/compress_old_files"), false).toBool();
 
-#ifdef QTLOGGER_DEBUG
+#ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: path: " << path.toStdString() << " maxFileSize: " << maxFileSize
                   << " maxFileCount: " << maxFileCount << " rotateOnStartup: " << rotateOnStartup
                   << " rotateDaily: " << rotateDaily << " compress: " << compress << std::endl;
@@ -217,7 +217,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
 
 #ifndef QTLOGGER_NO_THREAD
     if (settings.value(group + QStringLiteral("/async"), false).toBool()) {
-#    ifdef QTLOGGER_DEBUG
+#    ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: async" << std::endl;
 #    endif
         auto *ownThreadLogger = dynamic_cast<OwnThreadHandler<SimplePipeline> *>(pipeline);

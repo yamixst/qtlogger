@@ -8,7 +8,7 @@ option(QTLOGGER_EXAMPLES "Build examples" OFF)
 option(QTLOGGER_TESTS "Build tests" OFF)
 
 option(QTLOGGER_LIBRARY "Build qtlogger as shared library" OFF)
-option(QTLOGGER_DEBUG_OUTPUT "Enable qtlogger debug output" OFF)
+option(QTLOGGER_INTERNAL_DEBUG "Enable internal QtLogger diagnostics" OFF)
 option(QTLOGGER_NO_THREAD "Disable qtlogger threading support" OFF)
 option(QTLOGGER_NETWORK "Enable qtlogger network support" OFF)
 option(QTLOGGER_SDJOURNAL "Enable qtlogger systemd journal support" OFF)

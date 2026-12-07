@@ -65,7 +65,7 @@ By default, both build systems build a static library with threading support. CM
 | Build the examples | `QTLOGGER_EXAMPLES` | `qtlogger_examples` |
 | Build the tests | `QTLOGGER_TESTS` | — |
 | Build a shared library | `QTLOGGER_LIBRARY` | `qtlogger_library` |
-| Enable QtLogger debug output | `QTLOGGER_DEBUG_OUTPUT` | `qtlogger_debug_output` |
+| Enable QtLogger debug output | `QTLOGGER_INTERNAL_DEBUG` | `qtlogger_internal_debug` |
 | Disable threading support | `QTLOGGER_NO_THREAD` | `qtlogger_no_thread` |
 | Enable network support for `HttpSink` and `HostInfoAttrs` | `QTLOGGER_NETWORK` | `qtlogger_network` |
 | Enable `SdJournalSink` on Linux (requires `libsystemd`) | `QTLOGGER_SDJOURNAL` | `qtlogger_sdjournal` |
@@ -192,7 +192,7 @@ int main(int argc, char *argv[])
 
 | Macro | Effect |
 | --- | --- |
-| `QTLOGGER_DEBUG` | Enables internal QtLogger diagnostics, including messages emitted while loading its configuration. The CMake option `QTLOGGER_DEBUG_OUTPUT` and the qmake flag `qtlogger_debug_output` set this macro. |
+| `QTLOGGER_INTERNAL_DEBUG` | Enables internal QtLogger diagnostics, including messages emitted while loading its configuration. The CMake option `QTLOGGER_INTERNAL_DEBUG` and the qmake flag `qtlogger_internal_debug` set this macro. |
 | `QTLOGGER_NO_THREAD` | Disables QtLogger threading support, including the dedicated logging thread and thread synchronization. Use it in single-threaded applications. |
 | `QTLOGGER_NETWORK` | Enables `HttpSink` for sending logs to HTTP endpoints and `HostInfoAttrs` for adding host information. Requires Qt Network. |
 | `QTLOGGER_SYSLOG` | Enables `SyslogSink` on platforms with Unix syslog. |
@@ -205,7 +205,7 @@ When building the library, use the [build options](#build-options) so CMake or q
 For header-only integration, define the feature macros before including `qtlogger.h`, or pass them as compile definitions to your application target. Use the same definitions in every translation unit that includes the header. When enabling network or journal support, also link Qt Network or `libsystemd`, respectively.
 
 ```cpp
-#define QTLOGGER_DEBUG
+#define QTLOGGER_INTERNAL_DEBUG
 #define QTLOGGER_NO_THREAD
 #include "qtlogger.h"
 ```

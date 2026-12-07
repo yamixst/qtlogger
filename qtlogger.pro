@@ -17,7 +17,7 @@ CONFIG(qtlogger_library, qtlogger_static|qtlogger_library): qtlogger_library_sta
 message(qtlogger_library=$$qtlogger_library_state)
 
 qtlogger_options = qtlogger_examples \
-                   qtlogger_debug_output \
+                   qtlogger_internal_debug \
                    qtlogger_no_thread \
                    qtlogger_network \
                    qtlogger_sdjournal

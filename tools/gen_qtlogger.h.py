@@ -17,7 +17,7 @@ root_dir = os.path.abspath(
 included_files = {}
 
 # QTLOGGER_* macros checked by the code that are not user options
-internal_macros = {"QTLOGGER_DECL_SPEC", "QTLOGGER_LIBRARY", "QTLOGGER_STATIC", "QTLOGGER_DEBUG"}
+internal_macros = {"QTLOGGER_DECL_SPEC", "QTLOGGER_LIBRARY", "QTLOGGER_STATIC", "QTLOGGER_INTERNAL_DEBUG"}
 
 conditional_re = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b(.*)$", re.MULTILINE)
 
