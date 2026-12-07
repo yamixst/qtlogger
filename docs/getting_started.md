@@ -188,56 +188,41 @@ int main(int argc, char *argv[])
 
 ## Preprocessor Macros
 
-QtLogger is modular and uses preprocessor macros to enable/disable features. This allows you to include only what you need and reduce binary size.
-
 ### Feature Macros
 
-| Macro | Description |
-|-------|-------------|
-| `QTLOGGER_NO_THREAD` | Disable threading support. Removes mutex locks and async logging capability. Use this for single-threaded applications. |
-| `QTLOGGER_NETWORK` | Enable network features: `HttpSink` for sending logs to HTTP endpoints, and `HostInfoAttrs` for adding hostname/IP to log messages. |
-| `QTLOGGER_SYSLOG` | Enable Unix syslog support (`SyslogSink`). Linux/Unix only. |
-| `QTLOGGER_SDJOURNAL` | Enable systemd journal support (`SdJournalSink`). Linux only. Requires `libsystemd`. |
-| `QTLOGGER_ANDROIDLOG` | Enable Android logcat support (`AndroidLogSink`). Automatically defined on Android. |
-| `QTLOGGER_OSLOG` | Enable macOS/iOS os_log support (`OslogSink`). Automatically defined on Apple platforms. |
+| Macro | Effect |
+| --- | --- |
+| `QTLOGGER_DEBUG` | Enables internal QtLogger diagnostics, including messages emitted while loading its configuration. The CMake option `QTLOGGER_DEBUG_OUTPUT` and the qmake flag `qtlogger_debug_output` set this macro. |
+| `QTLOGGER_NO_THREAD` | Disables QtLogger threading support, including the dedicated logging thread and thread synchronization. Use it in single-threaded applications. |
+| `QTLOGGER_NETWORK` | Enables `HttpSink` for sending logs to HTTP endpoints and `HostInfoAttrs` for adding host information. Requires Qt Network. |
+| `QTLOGGER_SYSLOG` | Enables `SyslogSink` on platforms with Unix syslog. |
+| `QTLOGGER_SDJOURNAL` | Enables `SdJournalSink` for the systemd journal on Linux. Requires `libsystemd`. |
+| `QTLOGGER_ANDROIDLOG` | Enables `AndroidLogSink` for Android logcat. |
+| `QTLOGGER_OSLOG` | Enables `OslogSink` for Apple Unified Logging on macOS and iOS. |
 
-### How to Define Macros
+When building the library, use the [build options](#build-options) so CMake or qmake can set the macros and include the corresponding sources and dependencies. Both build systems enable `QTLOGGER_ANDROIDLOG` on Android and `QTLOGGER_OSLOG` on macOS and iOS. CMake enables `QTLOGGER_SYSLOG` on Unix other than Apple platforms and Android. qmake enables it in its `unix:!android` scope.
 
-**CMake:**
-
-```cmake
-target_compile_definitions(your_target PRIVATE 
-    QTLOGGER_NETWORK 
-    QTLOGGER_SYSLOG
-)
-```
-
-**qmake:**
-
-```qmake
-DEFINES += QTLOGGER_NETWORK QTLOGGER_SYSLOG
-```
-
-**Header-only:**
-
-Define macros before including the header:
+For header-only integration, define the feature macros before including `qtlogger.h`, or pass them as compile definitions to your application target. Use the same definitions in every translation unit that includes the header. When enabling network or journal support, also link Qt Network or `libsystemd`, respectively.
 
 ```cpp
-#define QTLOGGER_NETWORK
+#define QTLOGGER_DEBUG
 #define QTLOGGER_NO_THREAD
 #include "qtlogger.h"
 ```
 
-### Platform Detection
+### Library and Internal Macros
 
-Some macros are automatically defined based on the target platform:
+| Macro | Purpose |
+| --- | --- |
+| `QTLOGGER_STATIC` | Selects declarations without export or import attributes for static library builds. The single-header distribution also defines it. |
+| `QTLOGGER_LIBRARY` | Marks compilation of the library itself. For shared builds, it selects symbol export. The CMake option with the same name selects the shared library target. |
+| `QTLOGGER_EXPORT` | Expands to the appropriate symbol export or import attribute for shared builds and to an empty expansion for static builds. |
+| `QTLOGGER_DECL_SPEC` | Expands to `inline` in the single-header distribution and is empty by default in the compiled library. |
+| `QTLOGGER_VERSION` | Holds the QtLogger version token. |
+| `QTLOGGER_SYSLOG_LOG_PID` | Supplies the syslog option value for including the process ID. |
+| `QTLOGGER_SYSLOG_LOG_USER` | Supplies the syslog facility value for user-level messages. |
 
-| Platform | Auto-defined Macros |
-|----------|-------------------|
-| Android | `QTLOGGER_ANDROIDLOG` |
-| macOS/iOS | `QTLOGGER_OSLOG` |
-| Linux with systemd | (requires manual `QTLOGGER_SDJOURNAL`) |
-| Unix-like systems | (requires manual `QTLOGGER_SYSLOG`) |
+The build options `QTLOGGER_EXAMPLES` and `QTLOGGER_TESTS` select CMake targets. Use `QTLOGGER_SDJOURNAL` to enable the systemd journal sink. The `QTLOGGER_JOURNAL` name appears only in a comment in the single-header distribution.
 
 ---
 
