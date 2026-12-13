@@ -4,6 +4,12 @@ All notable changes to QtLogger will be documented in this file.
 
 ## [Unreleased]
 
+## [0.12.1]
+
+### Added
+
+- GitHub releases now include a Windows x64 ZIP and separate macOS archives for Apple Silicon and Intel, alongside the Linux x64 and header-only archives
+
 ## [0.12.0]
 
 ### Changed
