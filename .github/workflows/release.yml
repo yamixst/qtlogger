@@ -6,20 +6,89 @@ on:
       - 'v*'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-release:
-    runs-on: ubuntu-latest
-
-    env:
-      BUILD_DIR: build
+    name: Package ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            platform: Linux-x86_64
+            generator: TGZ
+            extension: tar.gz
+            cmake_args: -G Ninja
+          - runner: windows-2022
+            platform: Windows-x86_64
+            generator: ZIP
+            extension: zip
+            qt_arch: win64_msvc2022_64
+            cmake_args: -G "Visual Studio 17 2022" -A x64
+          - runner: macos-15
+            platform: macOS-arm64
+            generator: TGZ
+            extension: tar.gz
+            qt_arch: clang_64
+            cmake_args: -G Ninja -DCMAKE_OSX_ARCHITECTURES=arm64
+          - runner: macos-15-intel
+            platform: macOS-x86_64
+            generator: TGZ
+            extension: tar.gz
+            qt_arch: clang_64
+            cmake_args: -G Ninja -DCMAKE_OSX_ARCHITECTURES=x86_64
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install Linux Qt and build tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build qt6-base-dev qt6-base-dev-tools
+
+      - name: Install Qt
+        if: runner.os != 'Linux'
+        uses: jurplel/install-qt-action@v4
         with:
-          fetch-depth: 0
+          version: '6.8.3'
+          arch: ${{ matrix.qt_arch }}
+          cache: true
+
+      - name: Configure CMake
+        shell: bash
+        run: |
+          cmake -S . -B build ${{ matrix.cmake_args }} \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQTLOGGER_EXAMPLES=OFF \
+            -DQTLOGGER_TESTS=OFF
+
+      - name: Build release package
+        shell: bash
+        run: |
+          cmake --build build --config Release --parallel
+          cpack --config build/CPackConfig.cmake -C Release -G ${{ matrix.generator }} \
+            -B packages -D "CPACK_PACKAGE_FILE_NAME=qtlogger-${GITHUB_REF_NAME#v}-${{ matrix.platform }}"
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.platform }}
+          path: packages/qtlogger-*.${{ matrix.extension }}
+          if-no-files-found: error
+
+  publish-release:
+    needs: build-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Set version
         run: |
@@ -37,34 +106,26 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Install Qt and build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            cmake \
-            ninja-build \
-            qt6-base-dev \
-            qt6-base-dev-tools
-
       - name: Generate header-only archive
         run: |
           python3 tools/gen_qtlogger.h.py
           tar -czf "qtlogger-${VERSION}-header-only.tar.gz" qtlogger.h
 
-      - name: Configure CMake
-        run: |
-          cmake -S . -B "${BUILD_DIR}" -G Ninja \
-            -DQTLOGGER_EXAMPLES=OFF \
-            -DQTLOGGER_TESTS=OFF
-
-      - name: Build release package
-        run: |
-          cmake --build "${BUILD_DIR}" --target package
+      - name: Download package artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: package-*
+          path: packages
+          merge-multiple: true
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           body_path: release_notes.md
+          fail_on_unmatched_files: true
           files: |
             qtlogger-${{ env.VERSION }}-header-only.tar.gz
-            build/qtlogger-${{ env.VERSION }}-Linux-x86_64.tar.gz
+            packages/qtlogger-${{ env.VERSION }}-Linux-x86_64.tar.gz
+            packages/qtlogger-${{ env.VERSION }}-Windows-x86_64.zip
+            packages/qtlogger-${{ env.VERSION }}-macOS-arm64.tar.gz
+            packages/qtlogger-${{ env.VERSION }}-macOS-x86_64.tar.gz
