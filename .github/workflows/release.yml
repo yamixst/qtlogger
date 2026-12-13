@@ -68,21 +68,30 @@ jobs:
       - name: Configure CMake
         shell: bash
         run: |
-          cmake -S . -B build ${{ matrix.cmake_args }} \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DQTLOGGER_EXAMPLES=OFF \
-            -DQTLOGGER_TESTS=OFF
+          for variant in static shared; do
+            shared=OFF
+            if [[ "$variant" == shared ]]; then
+              shared=ON
+            fi
+            cmake -S . -B "build/$variant" ${{ matrix.cmake_args }} \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DQTLOGGER_LIBRARY="$shared" \
+              -DQTLOGGER_EXAMPLES=OFF \
+              -DQTLOGGER_TESTS=OFF
+          done
 
       - name: Build release package
         shell: bash
         run: |
-          cmake --build build --config Release --parallel
+          cmake --build build/static --config Release --parallel
+          cmake --build build/shared --config Release --parallel
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             version="${GITHUB_REF_NAME#v}"
           else
             version=$(awk '$1 == "#define" && $2 == "QTLOGGER_VERSION" { print $3 }' src/qtlogger/version.h)
           fi
-          cpack --config build/CPackConfig.cmake -C Release -G ${{ matrix.generator }} \
+          cpack --config build/static/CPackConfig.cmake -C Release -G ${{ matrix.generator }} \
+            -D "CPACK_INSTALL_CMAKE_PROJECTS=build/static;qtlogger;ALL;/static;build/shared;qtlogger;ALL;/shared" \
             -B packages -D "CPACK_PACKAGE_FILE_NAME=qtlogger-${version}-${{ matrix.platform }}"
 
       - name: Upload package artifact
