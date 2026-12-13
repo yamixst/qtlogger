@@ -4,9 +4,23 @@ All notable changes to QtLogger will be documented in this file.
 
 ## [Unreleased]
 
+## [0.12.0]
+
+### Changed
+
+- CMake examples and tests are now opt-in via `QTLOGGER_EXAMPLES` and `QTLOGGER_TESTS`, replacing `QTLOGGER_NO_EXAMPLES` and `QTLOGGER_NO_TESTS`
+- qmake builds a static library by default; use `qtlogger_library` for a shared library and `qtlogger_examples` to build examples
+- Renamed the systemd journal build options to `QTLOGGER_SDJOURNAL` in CMake and `qtlogger_sdjournal` in qmake
+- Renamed the internal diagnostics option and macro to `QTLOGGER_INTERNAL_DEBUG` in CMake and C++, and `qtlogger_internal_debug` in qmake
+- CMake and qmake report the Qt version, Qt installation path, and enabled QtLogger build options
+
 ### Fixed
 
 - Header-only mode failed to compile with `QTLOGGER_ANDROIDLOG` or `QTLOGGER_OSLOG` defined
+- `HttpSink` now builds with threading disabled, and CMake skips examples that require a dedicated logger thread in that configuration
+- `SdJournalSink` writes a single entry per message and handles missing function and category context
+- qmake automatically links `libsystemd` when `qtlogger_sdjournal` is enabled
+- Conan source exports include the README required by CPack
 
 ## [0.11.2]
 

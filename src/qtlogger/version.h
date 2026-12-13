@@ -3,4 +3,4 @@
 
 #pragma once
 
-#define QTLOGGER_VERSION 0.11.2
+#define QTLOGGER_VERSION 0.12.0

@@ -11,12 +11,12 @@
 
 #pragma once
 
-// #define QTLOGGER_NO_THREAD
-// #define QTLOGGER_NETWORK
-// #define QTLOGGER_OSLOG
 // #define QTLOGGER_ANDROIDLOG
+// #define QTLOGGER_NETWORK
+// #define QTLOGGER_NO_THREAD
+// #define QTLOGGER_OSLOG
+// #define QTLOGGER_SDJOURNAL
 // #define QTLOGGER_SYSLOG
-// #define QTLOGGER_JOURNAL
 
 #define QTLOGGER_DECL_SPEC inline
 
@@ -28,7 +28,7 @@
 
 // version.h
 
-#define QTLOGGER_VERSION 0.11.2
+#define QTLOGGER_VERSION 0.12.0
 
 // end version.h
 
@@ -1428,56 +1428,6 @@ constexpr char PrettyMessagePattern[] = "%{time dd.MM.yyyy hh:mm:ss.zzz} "
 
 #include <QSharedPointer>
 
-#if defined(QTLOGGER_ANDROIDLOG)
-
-// androidlogsink.h
-
-#ifdef QTLOGGER_ANDROIDLOG
-
-#include <QSharedPointer>
-
-namespace QtLogger {
-
-class QTLOGGER_EXPORT AndroidLogSink : public Sink
-{
-public:
-    void send(const LogMessage &lmsg) override;
-};
-
-using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
-
-} // namespace QtLogger
-
-#endif // QTLOGGER_ANDROIDLOG
-
-// end androidlogsink.h
-
-#elif defined(QTLOGGER_OSLOG)
-
-// oslogsink.h
-
-#ifdef QTLOGGER_OSLOG
-
-#include <QSharedPointer>
-
-namespace QtLogger {
-
-class QTLOGGER_EXPORT OslogSink : public Sink
-{
-public:
-    void send(const LogMessage &lmsg);
-};
-
-using OslogSinkPtr = QSharedPointer<OslogSink>;
-
-} // namespace QtLogger
-
-#endif // QTLOGGER_OSLOG
-
-// end oslogsink.h
-
-#else
-
 // stderrsink.h
 
 #include <QSharedPointer>
@@ -1543,6 +1493,56 @@ using StdErrSinkPtr = QSharedPointer<StdErrSink>;
 } // namespace QtLogger
 
 // end stderrsink.h
+
+#ifdef QTLOGGER_ANDROIDLOG
+
+// androidlogsink.h
+
+#ifdef QTLOGGER_ANDROIDLOG
+
+#include <QSharedPointer>
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT AndroidLogSink : public Sink
+{
+public:
+    void send(const LogMessage &lmsg) override;
+};
+
+using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
+
+} // namespace QtLogger
+
+#endif // QTLOGGER_ANDROIDLOG
+
+// end androidlogsink.h
+
+#endif
+
+#ifdef QTLOGGER_OSLOG
+
+// oslogsink.h
+
+#ifdef QTLOGGER_OSLOG
+
+#include <QSharedPointer>
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT OslogSink : public Sink
+{
+public:
+    void send(const LogMessage &lmsg);
+};
+
+using OslogSinkPtr = QSharedPointer<OslogSink>;
+
+} // namespace QtLogger
+
+#endif // QTLOGGER_OSLOG
+
+// end oslogsink.h
 
 #endif
 
@@ -1987,6 +1987,8 @@ QVariantHash SysInfoAttrs::attributes(const LogMessage &lmsg)
 #include <QRegularExpression>
 #include <QUrl>
 #include <QtCore/QtGlobal>
+
+#include <iostream>
 
 #ifdef QTLOGGER_NETWORK
 
@@ -4509,7 +4511,13 @@ HttpSink::~HttpSink()
 QTLOGGER_DECL_SPEC
 void HttpSink::send(const LogMessage &lmsg)
 {
-    if (!Logger::instance()->ownThreadIsRunning()) {
+#ifndef QTLOGGER_NO_THREAD
+    const auto ownThreadIsRunning = Logger::instance()->ownThreadIsRunning();
+#else
+    constexpr auto ownThreadIsRunning = false;
+#endif
+
+    if (!ownThreadIsRunning) {
         if (!m_manager.isNull() && !m_manager->property("activeReply").isValid())
             m_manager->deleteLater();
         m_manager = new QNetworkAccessManager();
@@ -4524,7 +4532,7 @@ void HttpSink::send(const LogMessage &lmsg)
 
     QObject::connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
 
-    if (!Logger::instance()->ownThreadIsRunning()) {
+    if (!ownThreadIsRunning) {
         m_manager->setProperty("activeReply", QVariant::fromValue(reply));
         QObject::connect(reply, &QNetworkReply::finished, m_manager, &QObject::deleteLater);
     }
