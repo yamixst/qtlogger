@@ -418,6 +418,8 @@ using FilterPtr = QSharedPointer<Filter>;
 
 // categoryfilter.h
 
+#define QTLOGGER_HAS_CATEGORYFILTER
+
 #include <QSharedPointer>
 
 namespace QtLogger {
@@ -443,6 +445,8 @@ using CategoryFilterPtr = QSharedPointer<CategoryFilter>;
 
 // duplicatefilter.h
 
+#define QTLOGGER_HAS_DUPLICATEFILTER
+
 namespace QtLogger {
 
 class QTLOGGER_EXPORT DuplicateFilter : public Filter
@@ -461,6 +465,8 @@ using DuplicateFilterPtr = QSharedPointer<DuplicateFilter>;
 // end duplicatefilter.h
 
 // functionfilter.h
+
+#define QTLOGGER_HAS_FUNCTIONFILTER
 
 #include <functional>
 
@@ -488,6 +494,8 @@ using FunctionFilterPtr = QSharedPointer<FunctionFilter>;
 // end functionfilter.h
 
 // levelfilter.h
+
+#define QTLOGGER_HAS_LEVELFILTER
 
 #include <QSharedPointer>
 
@@ -524,6 +532,8 @@ using LevelFilterPtr = QSharedPointer<LevelFilter>;
 // end levelfilter.h
 
 // regexpfilter.h
+
+#define QTLOGGER_HAS_REGEXPFILTER
 
 #include <QRegularExpression>
 #include <QSharedPointer>

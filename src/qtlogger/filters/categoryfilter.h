@@ -1,5 +1,7 @@
 #pragma once
 
+#define QTLOGGER_HAS_CATEGORYFILTER
+
 #include <QSharedPointer>
 
 #include "../filter.h"

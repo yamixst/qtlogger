@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_REGEXPFILTER
+
 #include <QRegularExpression>
 #include <QSharedPointer>
 

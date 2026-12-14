@@ -1,5 +1,7 @@
 #pragma once
 
+#define QTLOGGER_HAS_DUPLICATEFILTER
+
 #include "../filter.h"
 #include "../logger_global.h"
 

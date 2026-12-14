@@ -1,5 +1,7 @@
 #pragma once
 
+#define QTLOGGER_HAS_LEVELFILTER
+
 #include <QSharedPointer>
 
 #include "../filter.h"
