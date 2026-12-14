@@ -4,6 +4,20 @@ All notable changes to QtLogger will be documented in this file.
 
 ## [Unreleased]
 
+## [0.13.0]
+
+### Added
+
+- Availability macros `QTLOGGER_HAS_*` for all sink, formatter, filter, and attribute handler modules (e.g. `QTLOGGER_HAS_ANDROIDLOGSINK`, `QTLOGGER_HAS_HTTPSINK`, `QTLOGGER_HAS_HOSTINFOATTRS`)
+- GitHub release archives now package both static and shared libraries together
+
+### Changed
+
+- Renamed `OslogSink` and `OslogSinkPtr` to `AppleOSLogSink` and `AppleOSLogSinkPtr`
+- Replaced `QTLOGGER_OSLOG` with automatic `Q_OS_APPLE` detection
+- Replaced `QTLOGGER_ANDROIDLOG` with automatic `Q_OS_ANDROID` detection
+- Replaced `QTLOGGER_SYSLOG` with automatic Unix detection (`Q_OS_UNIX` excluding Apple and Android; CMake checks for `syslog.h`)
+
 ## [0.12.1]
 
 ### Added

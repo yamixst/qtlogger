@@ -32,7 +32,7 @@
 
 // version.h
 
-#define QTLOGGER_VERSION 0.12.1
+#define QTLOGGER_VERSION 0.13.0
 
 // end version.h
 
