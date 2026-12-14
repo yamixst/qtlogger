@@ -11,6 +11,12 @@
 
 #pragma once
 
+// #define QTLOGGER_HAS_ANDROIDLOGSINK
+// #define QTLOGGER_HAS_APPLEOSLOGSINK
+// #define QTLOGGER_HAS_HTTPSINK
+// #define QTLOGGER_HAS_SDJOURNALSINK
+// #define QTLOGGER_HAS_SYSLOGSINK
+// #define QTLOGGER_HAS_WINDEBUGSINK
 // #define QTLOGGER_NETWORK
 // #define QTLOGGER_NO_THREAD
 // #define QTLOGGER_SDJOURNAL
@@ -1099,6 +1105,190 @@ using SortedPipelinePtr = QSharedPointer<SortedPipeline>;
 
 // end sortedpipeline.h
 
+// androidlogsink.h
+
+#include <QtGlobal>
+
+#ifdef Q_OS_ANDROID
+
+#define QTLOGGER_HAS_ANDROIDLOGSINK
+
+#include <QSharedPointer>
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT AndroidLogSink : public Sink
+{
+public:
+    void send(const LogMessage &lmsg) override;
+};
+
+using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
+
+} // namespace QtLogger
+
+#endif // Q_OS_ANDROID
+
+// end androidlogsink.h
+
+// appleoslogsink.h
+
+#include <QtGlobal>
+
+#ifdef Q_OS_APPLE
+
+#define QTLOGGER_HAS_APPLEOSLOGSINK
+
+#include <QSharedPointer>
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT AppleOSLogSink : public Sink
+{
+public:
+    void send(const LogMessage &lmsg);
+};
+
+using AppleOSLogSinkPtr = QSharedPointer<AppleOSLogSink>;
+
+} // namespace QtLogger
+
+#endif // Q_OS_APPLE
+
+// end appleoslogsink.h
+
+// httpsink.h
+
+#ifdef QTLOGGER_NETWORK
+
+#define QTLOGGER_HAS_HTTPSINK
+
+#include <QNetworkRequest>
+#include <QSharedPointer>
+#include <QPointer>
+#include <QUrl>
+
+QT_FORWARD_DECLARE_CLASS(QNetworkAccessManager)
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT HttpSink : public Sink
+{
+public:
+    using Headers = QList<QPair<QByteArray, QByteArray>>;
+
+    explicit HttpSink(const QUrl &url);
+    HttpSink(const QUrl &url, const Headers &headers);
+    ~HttpSink();
+
+    void send(const LogMessage &lmsg) override;
+
+    void setNetworkAccessManager(QNetworkAccessManager *manager);
+    void setRequest(const QNetworkRequest &request);
+    void setHeaders(const Headers &headers);
+
+private:
+    void init();
+
+    QUrl m_url;
+    Headers m_headers;
+    QPointer<QNetworkAccessManager> m_manager;
+    QNetworkRequest m_request;
+};
+
+using HttpSinkPtr = QSharedPointer<HttpSink>;
+
+} // namespace QtLogger
+
+#endif // QTLOGGER_NETWORK
+
+// end httpsink.h
+
+// sdjournalsink.h
+
+#ifdef QTLOGGER_SDJOURNAL
+
+#define QTLOGGER_HAS_SDJOURNALSINK
+
+#include <QSharedPointer>
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT SdJournalSink : public Sink
+{
+public:
+    void send(const LogMessage &lmsg) override;
+};
+
+using SdJournalSinkPtr = QSharedPointer<SdJournalSink>;
+
+} // namespace QtLogger
+
+#endif // QTLOGGER_SDJOURNAL
+
+// end sdjournalsink.h
+
+// syslogsink.h
+
+#include <QtGlobal>
+
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+
+#define QTLOGGER_HAS_SYSLOGSINK
+
+#include <QSharedPointer>
+
+// Syslog options
+// See syslog.h for more information
+#define QTLOGGER_SYSLOG_LOG_PID  0x01
+#define QTLOGGER_SYSLOG_LOG_USER (1 << 3)
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT SyslogSink : public Sink
+{
+public:
+    explicit SyslogSink(const QString &ident, int option = QTLOGGER_SYSLOG_LOG_PID,
+                        int facility = QTLOGGER_SYSLOG_LOG_USER);
+    ~SyslogSink();
+
+    void send(const LogMessage &lmsg) override;
+};
+
+using SyslogSinkPtr = QSharedPointer<SyslogSink>;
+
+} // namespace QtLogger
+
+#endif // Q_OS_UNIX && !Q_OS_ANDROID && !Q_OS_APPLE
+
+// end syslogsink.h
+
+// windebugsink.h
+
+#include <QtGlobal>
+
+#ifdef Q_OS_WIN
+
+#define QTLOGGER_HAS_WINDEBUGSINK
+
+#include <QSharedPointer>
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT WinDebugSink : public Sink
+{
+public:
+    void send(const LogMessage &lmsg) override;
+};
+
+using WinDebugSinkPtr = QSharedPointer<WinDebugSink>;
+
+} // namespace QtLogger
+
+#endif
+
+// end windebugsink.h
+
 QT_FORWARD_DECLARE_CLASS(QIODevice)
 
 namespace QtLogger {
@@ -1136,28 +1326,28 @@ public:
 
     SimplePipeline &sendToStdOut(bool colorize = false);
     SimplePipeline &sendToStdErr(bool colorize = false);
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+#ifdef QTLOGGER_HAS_SYSLOGSINK
     SimplePipeline &sendToSyslog();
 #endif
-#ifdef QTLOGGER_SDJOURNAL
+#ifdef QTLOGGER_HAS_SDJOURNALSINK
     SimplePipeline &sendToSdJournal();
 #endif
     SimplePipeline &sendToPlatformStdLog();
     SimplePipeline &sendToFile(const QString &fileName, int maxFileSize = 0, int maxFileCount = 0, RotatingFileSink::Options options = RotatingFileSink::None);
     SimplePipeline &sendToIODevice(const QIODevicePtr &device);
     SimplePipeline &sendToSignal(QObject *receiver, const char *method);
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HTTPSINK
     SimplePipeline &sendToHttp(const QString &url);
     SimplePipeline &sendToHttp(const QString &url,
                                const QList<QPair<QByteArray, QByteArray>> &headers);
 #endif
-#ifdef Q_OS_WIN
+#ifdef QTLOGGER_HAS_WINDEBUGSINK
     SimplePipeline &sendToWinDebug();
 #endif
-#ifdef Q_OS_ANDROID
+#ifdef QTLOGGER_HAS_ANDROIDLOGSINK
     SimplePipeline &sendToAndroidLog();
 #endif
-#ifdef Q_OS_APPLE
+#ifdef QTLOGGER_HAS_APPLEOSLOGSINK
     SimplePipeline &sendToOsLog();
 #endif
 
@@ -1499,71 +1689,11 @@ using StdErrSinkPtr = QSharedPointer<StdErrSink>;
 
 // end stderrsink.h
 
-#ifdef Q_OS_ANDROID
-
-// androidlogsink.h
-
-#include <QtGlobal>
-
-#ifdef Q_OS_ANDROID
-
-#define QTLOGGER_HAS_ANDROIDLOGSINK
-
-#include <QSharedPointer>
-
 namespace QtLogger {
 
-class QTLOGGER_EXPORT AndroidLogSink : public Sink
-{
-public:
-    void send(const LogMessage &lmsg) override;
-};
-
-using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
-
-} // namespace QtLogger
-
-#endif // Q_OS_ANDROID
-
-// end androidlogsink.h
-
-#endif
-
-#ifdef Q_OS_APPLE
-
-// appleoslogsink.h
-
-#include <QtGlobal>
-
-#ifdef Q_OS_APPLE
-
-#define QTLOGGER_HAS_APPLEOSLOGSINK
-
-#include <QSharedPointer>
-
-namespace QtLogger {
-
-class QTLOGGER_EXPORT AppleOSLogSink : public Sink
-{
-public:
-    void send(const LogMessage &lmsg);
-};
-
-using AppleOSLogSinkPtr = QSharedPointer<AppleOSLogSink>;
-
-} // namespace QtLogger
-
-#endif // Q_OS_APPLE
-
-// end appleoslogsink.h
-
-#endif
-
-namespace QtLogger {
-
-#if defined(Q_OS_ANDROID)
+#if defined(QTLOGGER_HAS_ANDROIDLOGSINK)
 using PlatformStdSink = AndroidLogSink;
-#elif defined(Q_OS_APPLE)
+#elif defined(QTLOGGER_HAS_APPLEOSLOGSINK)
 using PlatformStdSink = AppleOSLogSink;
 #else
 using PlatformStdSink = StdErrSink;
@@ -1686,158 +1816,6 @@ using HostInfoAttrsPtr = QSharedPointer<HostInfoAttrs>;
 #endif // QTLOGGER_NETWORK
 
 // end hostinfoattrs.h
-
-// httpsink.h
-
-#ifdef QTLOGGER_NETWORK
-
-#define QTLOGGER_HAS_HTTPSINK
-
-#include <QNetworkRequest>
-#include <QSharedPointer>
-#include <QPointer>
-#include <QUrl>
-
-QT_FORWARD_DECLARE_CLASS(QNetworkAccessManager)
-
-namespace QtLogger {
-
-class QTLOGGER_EXPORT HttpSink : public Sink
-{
-public:
-    using Headers = QList<QPair<QByteArray, QByteArray>>;
-
-    explicit HttpSink(const QUrl &url);
-    HttpSink(const QUrl &url, const Headers &headers);
-    ~HttpSink();
-
-    void send(const LogMessage &lmsg) override;
-
-    void setNetworkAccessManager(QNetworkAccessManager *manager);
-    void setRequest(const QNetworkRequest &request);
-    void setHeaders(const Headers &headers);
-
-private:
-    void init();
-
-    QUrl m_url;
-    Headers m_headers;
-    QPointer<QNetworkAccessManager> m_manager;
-    QNetworkRequest m_request;
-};
-
-using HttpSinkPtr = QSharedPointer<HttpSink>;
-
-} // namespace QtLogger
-
-#endif // QTLOGGER_NETWORK
-
-// end httpsink.h
-
-#endif
-
-#ifdef Q_OS_WIN
-
-// windebugsink.h
-
-#include <QtGlobal>
-
-#ifdef Q_OS_WIN
-
-#define QTLOGGER_HAS_WINDEBUGSINK
-
-#include <QSharedPointer>
-
-namespace QtLogger {
-
-class QTLOGGER_EXPORT WinDebugSink : public Sink
-{
-public:
-    void send(const LogMessage &lmsg) override;
-};
-
-using WinDebugSinkPtr = QSharedPointer<WinDebugSink>;
-
-} // namespace QtLogger
-
-#endif
-
-// end windebugsink.h
-
-#endif
-
-#ifdef Q_OS_APPLE
-
-#endif
-
-#ifdef Q_OS_ANDROID
-
-#endif
-
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
-
-// syslogsink.h
-
-#include <QtGlobal>
-
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
-
-#define QTLOGGER_HAS_SYSLOGSINK
-
-#include <QSharedPointer>
-
-// Syslog options
-// See syslog.h for more information
-#define QTLOGGER_SYSLOG_LOG_PID  0x01
-#define QTLOGGER_SYSLOG_LOG_USER (1 << 3)
-
-namespace QtLogger {
-
-class QTLOGGER_EXPORT SyslogSink : public Sink
-{
-public:
-    explicit SyslogSink(const QString &ident, int option = QTLOGGER_SYSLOG_LOG_PID,
-                        int facility = QTLOGGER_SYSLOG_LOG_USER);
-    ~SyslogSink();
-
-    void send(const LogMessage &lmsg) override;
-};
-
-using SyslogSinkPtr = QSharedPointer<SyslogSink>;
-
-} // namespace QtLogger
-
-#endif // Q_OS_UNIX && !Q_OS_ANDROID && !Q_OS_APPLE
-
-// end syslogsink.h
-
-#endif
-
-#ifdef QTLOGGER_SDJOURNAL
-
-// sdjournalsink.h
-
-#ifdef QTLOGGER_SDJOURNAL
-
-#define QTLOGGER_HAS_SDJOURNALSINK
-
-#include <QSharedPointer>
-
-namespace QtLogger {
-
-class QTLOGGER_EXPORT SdJournalSink : public Sink
-{
-public:
-    void send(const LogMessage &lmsg) override;
-};
-
-using SdJournalSinkPtr = QSharedPointer<SdJournalSink>;
-
-} // namespace QtLogger
-
-#endif // QTLOGGER_SDJOURNAL
-
-// end sdjournalsink.h
 
 #endif
 
@@ -2017,26 +1995,6 @@ QVariantHash SysInfoAttrs::attributes(const LogMessage &lmsg)
 
 #include <iostream>
 
-#ifdef QTLOGGER_NETWORK
-
-#endif
-
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
-
-#endif
-
-#ifdef QTLOGGER_SDJOURNAL
-
-#endif
-
-#ifdef Q_OS_APPLE
-
-#endif
-
-#ifdef Q_OS_ANDROID
-
-#endif
-
 #ifndef QTLOGGER_NO_THREAD
 
 #endif
@@ -2143,7 +2101,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
         *pipeline << PlatformStdSinkPtr::create();
     }
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+#ifdef QTLOGGER_HAS_SYSLOGSINK
     const auto syslogIdent = settings.value(group + QStringLiteral("/syslog_ident")).toString();
     if (!syslogIdent.isEmpty()) {
 #    ifdef QTLOGGER_INTERNAL_DEBUG
@@ -2153,7 +2111,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
     }
 #endif
 
-#ifdef QTLOGGER_SDJOURNAL
+#ifdef QTLOGGER_HAS_SDJOURNALSINK
     if (settings.value(group + QStringLiteral("/sdjournal"), false).toBool()) {
 #    ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: sd-journal" << std::endl;
@@ -2198,7 +2156,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
         *pipeline << RotatingFileSinkPtr::create(path, maxFileSize, maxFileCount, options);
     }
 
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HTTPSINK
     const auto httpUrl = settings.value(group + QStringLiteral("/http_url")).toString();
     if (!httpUrl.isEmpty()) {
         const auto httpMsgFormat = settings.value(group + QStringLiteral("/http_msg_format"),
@@ -3942,26 +3900,6 @@ bool Pipeline::process(LogMessage &lmsg)
 
 #endif
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
-
-#endif
-
-#ifdef Q_OS_ANDROID
-
-#endif
-
-#ifdef Q_OS_APPLE
-
-#endif
-
-#ifdef QTLOGGER_SDJOURNAL
-
-#endif
-
-#ifdef Q_OS_WIN
-
-#endif
-
 namespace QtLogger {
 
 QTLOGGER_DECL_SPEC
@@ -4106,7 +4044,7 @@ SimplePipeline &SimplePipeline::sendToStdErr(bool colorize)
     return *this;
 }
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+#ifdef QTLOGGER_HAS_SYSLOGSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToSyslog()
 {
@@ -4115,7 +4053,7 @@ SimplePipeline &SimplePipeline::sendToSyslog()
 }
 #endif
 
-#ifdef QTLOGGER_SDJOURNAL
+#ifdef QTLOGGER_HAS_SDJOURNALSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToSdJournal()
 {
@@ -4166,7 +4104,7 @@ SimplePipeline &SimplePipeline::sendToSignal(QObject *receiver, const char *meth
     return *this;
 }
 
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HTTPSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToHttp(const QString &url)
 {
@@ -4183,7 +4121,7 @@ SimplePipeline &SimplePipeline::sendToHttp(const QString &url,
 }
 #endif
 
-#ifdef Q_OS_WIN
+#ifdef QTLOGGER_HAS_WINDEBUGSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToWinDebug()
 {
@@ -4192,7 +4130,7 @@ SimplePipeline &SimplePipeline::sendToWinDebug()
 }
 #endif
 
-#ifdef Q_OS_ANDROID
+#ifdef QTLOGGER_HAS_ANDROIDLOGSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToAndroidLog()
 {
@@ -4201,7 +4139,7 @@ SimplePipeline &SimplePipeline::sendToAndroidLog()
 }
 #endif
 
-#ifdef Q_OS_APPLE
+#ifdef QTLOGGER_HAS_APPLEOSLOGSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToOsLog()
 {

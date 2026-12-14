@@ -28,28 +28,14 @@
 
 #ifdef QTLOGGER_NETWORK
 #    include "attrhandlers/hostinfoattrs.h"
-#    include "sinks/httpsink.h"
 #endif
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
-#    include "sinks/syslogsink.h"
-#endif
-
-#ifdef Q_OS_ANDROID
-#    include "sinks/androidlogsink.h"
-#endif
-
-#ifdef Q_OS_APPLE
-#    include "sinks/appleoslogsink.h"
-#endif
-
-#ifdef QTLOGGER_SDJOURNAL
-#    include "sinks/sdjournalsink.h"
-#endif
-
-#ifdef Q_OS_WIN
-#    include "sinks/windebugsink.h"
-#endif
+#include "sinks/httpsink.h"
+#include "sinks/syslogsink.h"
+#include "sinks/androidlogsink.h"
+#include "sinks/appleoslogsink.h"
+#include "sinks/sdjournalsink.h"
+#include "sinks/windebugsink.h"
 
 namespace QtLogger {
 
@@ -195,7 +181,7 @@ SimplePipeline &SimplePipeline::sendToStdErr(bool colorize)
     return *this;
 }
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+#ifdef QTLOGGER_HAS_SYSLOGSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToSyslog()
 {
@@ -204,7 +190,7 @@ SimplePipeline &SimplePipeline::sendToSyslog()
 }
 #endif
 
-#ifdef QTLOGGER_SDJOURNAL
+#ifdef QTLOGGER_HAS_SDJOURNALSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToSdJournal()
 {
@@ -255,7 +241,7 @@ SimplePipeline &SimplePipeline::sendToSignal(QObject *receiver, const char *meth
     return *this;
 }
 
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HTTPSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToHttp(const QString &url)
 {
@@ -272,7 +258,7 @@ SimplePipeline &SimplePipeline::sendToHttp(const QString &url,
 }
 #endif
 
-#ifdef Q_OS_WIN
+#ifdef QTLOGGER_HAS_WINDEBUGSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToWinDebug()
 {
@@ -281,7 +267,7 @@ SimplePipeline &SimplePipeline::sendToWinDebug()
 }
 #endif
 
-#ifdef Q_OS_ANDROID
+#ifdef QTLOGGER_HAS_ANDROIDLOGSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToAndroidLog()
 {
@@ -290,7 +276,7 @@ SimplePipeline &SimplePipeline::sendToAndroidLog()
 }
 #endif
 
-#ifdef Q_OS_APPLE
+#ifdef QTLOGGER_HAS_APPLEOSLOGSINK
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToOsLog()
 {

@@ -69,22 +69,22 @@ private slots:
     void testSendToFileWithRotation();
     void testSendToIODevice();
     void testSendToSignal();
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+#ifdef QTLOGGER_HAS_SYSLOGSINK
     void testSendToSyslog();
 #endif
-#ifdef QTLOGGER_SDJOURNAL
+#ifdef QTLOGGER_HAS_SDJOURNALSINK
     void testSendToSdJournal();
 #endif
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HTTPSINK
     void testSendToHttp();
 #endif
-#ifdef Q_OS_WIN
+#ifdef QTLOGGER_HAS_WINDEBUGSINK
     void testSendToWinDebug();
 #endif
-#ifdef Q_OS_ANDROID
+#ifdef QTLOGGER_HAS_ANDROIDLOGSINK
     void testSendToAndroidLog();
 #endif
-#ifdef Q_OS_APPLE
+#ifdef QTLOGGER_HAS_APPLEOSLOGSINK
     void testSendToOsLog();
 #endif
 
@@ -563,7 +563,7 @@ void TestSimplePipeline::testSendToFileWithRotation()
     QVERIFY(result);
 }
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+#ifdef QTLOGGER_HAS_SYSLOGSINK
 void TestSimplePipeline::testSendToSyslog()
 {
     // This test mainly checks that the method doesn't crash
@@ -576,7 +576,7 @@ void TestSimplePipeline::testSendToSyslog()
 }
 #endif
 
-#ifdef QTLOGGER_SDJOURNAL
+#ifdef QTLOGGER_HAS_SDJOURNALSINK
 void TestSimplePipeline::testSendToSdJournal()
 {
     // This test mainly checks that the method doesn't crash
@@ -589,7 +589,7 @@ void TestSimplePipeline::testSendToSdJournal()
 }
 #endif
 
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HTTPSINK
 void TestSimplePipeline::testSendToHttp()
 {
     // This test mainly checks that the method doesn't crash
@@ -602,7 +602,7 @@ void TestSimplePipeline::testSendToHttp()
 }
 #endif
 
-#ifdef Q_OS_WIN
+#ifdef QTLOGGER_HAS_WINDEBUGSINK
 void TestSimplePipeline::testSendToWinDebug()
 {
     // This test mainly checks that the method doesn't crash
@@ -867,7 +867,7 @@ void TestSimplePipeline::testSendToSignal()
     QCOMPARE(arguments.at(0).value<LogMessage>().message(), QString("Second signal message"));
 }
 
-#ifdef Q_OS_ANDROID
+#ifdef QTLOGGER_HAS_ANDROIDLOGSINK
 void TestSimplePipeline::testSendToAndroidLog()
 {
     SimplePipeline pipeline;
@@ -882,7 +882,7 @@ void TestSimplePipeline::testSendToAndroidLog()
 }
 #endif
 
-#ifdef Q_OS_APPLE
+#ifdef QTLOGGER_HAS_APPLEOSLOGSINK
 void TestSimplePipeline::testSendToOsLog()
 {
     SimplePipeline pipeline;

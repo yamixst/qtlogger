@@ -6,20 +6,14 @@
 #include <QSharedPointer>
 
 #include "stderrsink.h"
-
-#ifdef Q_OS_ANDROID
-#    include "androidlogsink.h"
-#endif
-
-#ifdef Q_OS_APPLE
-#    include "appleoslogsink.h"
-#endif
+#include "androidlogsink.h"
+#include "appleoslogsink.h"
 
 namespace QtLogger {
 
-#if defined(Q_OS_ANDROID)
+#if defined(QTLOGGER_HAS_ANDROIDLOGSINK)
 using PlatformStdSink = AndroidLogSink;
-#elif defined(Q_OS_APPLE)
+#elif defined(QTLOGGER_HAS_APPLEOSLOGSINK)
 using PlatformStdSink = AppleOSLogSink;
 #else
 using PlatformStdSink = StdErrSink;

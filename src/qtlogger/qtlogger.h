@@ -39,25 +39,11 @@
 
 #ifdef QTLOGGER_NETWORK
 #    include "attrhandlers/hostinfoattrs.h"
-#    include "sinks/httpsink.h"
 #endif
 
-#ifdef Q_OS_WIN
-#    include "sinks/windebugsink.h"
-#endif
-
-#ifdef Q_OS_APPLE
-#    include "sinks/appleoslogsink.h"
-#endif
-
-#ifdef Q_OS_ANDROID
-#    include "sinks/androidlogsink.h"
-#endif
-
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
-#    include "sinks/syslogsink.h"
-#endif
-
-#ifdef QTLOGGER_SDJOURNAL
-#    include "sinks/sdjournalsink.h"
-#endif
+#include "sinks/httpsink.h"
+#include "sinks/windebugsink.h"
+#include "sinks/appleoslogsink.h"
+#include "sinks/androidlogsink.h"
+#include "sinks/syslogsink.h"
+#include "sinks/sdjournalsink.h"

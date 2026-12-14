@@ -23,25 +23,11 @@
 #include "sinks/stderrsink.h"
 #include "sinks/stdoutsink.h"
 
-#ifdef QTLOGGER_NETWORK
-#    include "sinks/httpsink.h"
-#endif
-
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
-#    include "sinks/syslogsink.h"
-#endif
-
-#ifdef QTLOGGER_SDJOURNAL
-#    include "sinks/sdjournalsink.h"
-#endif
-
-#ifdef Q_OS_APPLE
-#    include "sinks/appleoslogsink.h"
-#endif
-
-#ifdef Q_OS_ANDROID
-#    include "sinks/androidlogsink.h"
-#endif
+#include "sinks/httpsink.h"
+#include "sinks/syslogsink.h"
+#include "sinks/sdjournalsink.h"
+#include "sinks/appleoslogsink.h"
+#include "sinks/androidlogsink.h"
 
 #ifndef QTLOGGER_NO_THREAD
 #    include "ownthreadhandler.h"
@@ -149,7 +135,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
         *pipeline << PlatformStdSinkPtr::create();
     }
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+#ifdef QTLOGGER_HAS_SYSLOGSINK
     const auto syslogIdent = settings.value(group + QStringLiteral("/syslog_ident")).toString();
     if (!syslogIdent.isEmpty()) {
 #    ifdef QTLOGGER_INTERNAL_DEBUG
@@ -159,7 +145,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
     }
 #endif
 
-#ifdef QTLOGGER_SDJOURNAL
+#ifdef QTLOGGER_HAS_SDJOURNALSINK
     if (settings.value(group + QStringLiteral("/sdjournal"), false).toBool()) {
 #    ifdef QTLOGGER_INTERNAL_DEBUG
         std::cerr << "configure: sd-journal" << std::endl;
@@ -204,7 +190,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
         *pipeline << RotatingFileSinkPtr::create(path, maxFileSize, maxFileCount, options);
     }
 
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HTTPSINK
     const auto httpUrl = settings.value(group + QStringLiteral("/http_url")).toString();
     if (!httpUrl.isEmpty()) {
         const auto httpMsgFormat = settings.value(group + QStringLiteral("/http_msg_format"),

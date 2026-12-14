@@ -5,8 +5,14 @@
 
 #include "logger_global.h"
 #include "sortedpipeline.h"
+#include "sinks/androidlogsink.h"
+#include "sinks/appleoslogsink.h"
+#include "sinks/httpsink.h"
 #include "sinks/iodevicesink.h"
 #include "sinks/rotatingfilesink.h"
+#include "sinks/sdjournalsink.h"
+#include "sinks/syslogsink.h"
+#include "sinks/windebugsink.h"
 
 QT_FORWARD_DECLARE_CLASS(QIODevice)
 
@@ -45,28 +51,28 @@ public:
 
     SimplePipeline &sendToStdOut(bool colorize = false);
     SimplePipeline &sendToStdErr(bool colorize = false);
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
+#ifdef QTLOGGER_HAS_SYSLOGSINK
     SimplePipeline &sendToSyslog();
 #endif
-#ifdef QTLOGGER_SDJOURNAL
+#ifdef QTLOGGER_HAS_SDJOURNALSINK
     SimplePipeline &sendToSdJournal();
 #endif
     SimplePipeline &sendToPlatformStdLog();
     SimplePipeline &sendToFile(const QString &fileName, int maxFileSize = 0, int maxFileCount = 0, RotatingFileSink::Options options = RotatingFileSink::None);
     SimplePipeline &sendToIODevice(const QIODevicePtr &device);
     SimplePipeline &sendToSignal(QObject *receiver, const char *method);
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HTTPSINK
     SimplePipeline &sendToHttp(const QString &url);
     SimplePipeline &sendToHttp(const QString &url,
                                const QList<QPair<QByteArray, QByteArray>> &headers);
 #endif
-#ifdef Q_OS_WIN
+#ifdef QTLOGGER_HAS_WINDEBUGSINK
     SimplePipeline &sendToWinDebug();
 #endif
-#ifdef Q_OS_ANDROID
+#ifdef QTLOGGER_HAS_ANDROIDLOGSINK
     SimplePipeline &sendToAndroidLog();
 #endif
-#ifdef Q_OS_APPLE
+#ifdef QTLOGGER_HAS_APPLEOSLOGSINK
     SimplePipeline &sendToOsLog();
 #endif
 
