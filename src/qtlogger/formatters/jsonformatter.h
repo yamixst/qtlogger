@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_JSONFORMATTER
+
 #include <QSharedPointer>
 
 #include "../formatter.h"

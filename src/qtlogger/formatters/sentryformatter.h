@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_SENTRYFORMATTER
+
 #include <QSharedPointer>
 
 #include "../formatter.h"

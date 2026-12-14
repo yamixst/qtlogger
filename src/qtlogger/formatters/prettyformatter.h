@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_PRETTYFORMATTER
+
 #include <QHash>
 
 #include "../formatter.h"

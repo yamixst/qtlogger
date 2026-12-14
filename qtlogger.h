@@ -578,6 +578,8 @@ using FormatterPtr = QSharedPointer<Formatter>;
 
 // functionformatter.h
 
+#define QTLOGGER_HAS_FUNCTIONFORMATTER
+
 #include <functional>
 
 #include <QSharedPointer>
@@ -604,6 +606,8 @@ using FunctionFormatterPtr = QSharedPointer<FunctionFormatter>;
 // end functionformatter.h
 
 // jsonformatter.h
+
+#define QTLOGGER_HAS_JSONFORMATTER
 
 #include <QSharedPointer>
 
@@ -634,6 +638,8 @@ private:
 
 // patternformatter.h
 
+#define QTLOGGER_HAS_PATTERNFORMATTER
+
 #include <QSharedPointer>
 #include <QScopedPointer>
 
@@ -660,6 +666,8 @@ private:
 // end patternformatter.h
 
 // prettyformatter.h
+
+#define QTLOGGER_HAS_PRETTYFORMATTER
 
 #include <QHash>
 
@@ -695,6 +703,8 @@ private:
 
 // qtlogmessageformatter.h
 
+#define QTLOGGER_HAS_QTLOGMESSAGEFORMATTER
+
 #include <QSharedPointer>
 
 namespace QtLogger {
@@ -724,6 +734,8 @@ private:
 // end qtlogmessageformatter.h
 
 // sentryformatter.h
+
+#define QTLOGGER_HAS_SENTRYFORMATTER
 
 #include <QSharedPointer>
 

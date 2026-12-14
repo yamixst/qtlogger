@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_FUNCTIONFORMATTER
+
 #include <functional>
 
 #include <QSharedPointer>
