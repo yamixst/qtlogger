@@ -45,7 +45,7 @@ public:
 
     SimplePipeline &sendToStdOut(bool colorize = false);
     SimplePipeline &sendToStdErr(bool colorize = false);
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
     SimplePipeline &sendToSyslog();
 #endif
 #ifdef QTLOGGER_SDJOURNAL

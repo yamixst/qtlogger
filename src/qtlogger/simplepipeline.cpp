@@ -31,7 +31,7 @@
 #    include "sinks/httpsink.h"
 #endif
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
 #    include "sinks/syslogsink.h"
 #endif
 
@@ -195,7 +195,7 @@ SimplePipeline &SimplePipeline::sendToStdErr(bool colorize)
     return *this;
 }
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToSyslog()
 {

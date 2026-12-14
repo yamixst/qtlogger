@@ -5,7 +5,7 @@
 
 #include <QtGlobal>
 
-#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
 
 #include <QSharedPointer>
 
@@ -33,4 +33,4 @@ using SyslogSinkPtr = QSharedPointer<SyslogSink>;
 
 } // namespace QtLogger
 
-#endif // Q_OS_UNIX && !Q_OS_ANDROID && !Q_OS_APPLE && __has_include(<syslog.h>)
+#endif // Q_OS_UNIX && !Q_OS_ANDROID && !Q_OS_APPLE
