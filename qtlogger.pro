@@ -10,7 +10,7 @@ qtlogger_examples {
     examples.depends = src
 }
 
-message(QtLogger Qt $$[QT_VERSION] from $$[QT_INSTALL_PREFIX])
+message(Qt $$[QT_VERSION] from $$[QT_INSTALL_PREFIX])
 
 qtlogger_library_state = OFF
 CONFIG(qtlogger_library, qtlogger_static|qtlogger_library): qtlogger_library_state = ON
