@@ -45,8 +45,7 @@ linux:android {
     HEADERS += $$PWD/sinks/androidlogsink.h
 }
 
-unix:!android {
-    DEFINES *= QTLOGGER_SYSLOG
+unix:!android:!darwin {
     SOURCES += $$PWD/sinks/syslogsink.cpp
     HEADERS += $$PWD/sinks/syslogsink.h
 }

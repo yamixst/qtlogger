@@ -624,7 +624,7 @@ gQtLogger
 
 Sends log messages to Unix syslog.
 
-> **Note**: Requires `QTLOGGER_SYSLOG` to be defined. Linux/Unix only.
+> **Note**: Automatically available on Unix platforms other than Apple and Android when `syslog.h` is present.
 
 #### Inheritance
 

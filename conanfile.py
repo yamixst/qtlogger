@@ -133,6 +133,3 @@ class QtLoggerConan(ConanFile):
 
         if not self.options.shared:
             self.cpp_info.defines.append("QTLOGGER_STATIC")
-
-        if self.settings.os in ["Linux", "FreeBSD"]:
-            self.cpp_info.defines.append("QTLOGGER_SYSLOG")

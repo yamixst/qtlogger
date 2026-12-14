@@ -14,7 +14,6 @@
 // #define QTLOGGER_NETWORK
 // #define QTLOGGER_NO_THREAD
 // #define QTLOGGER_SDJOURNAL
-// #define QTLOGGER_SYSLOG
 
 #define QTLOGGER_DECL_SPEC inline
 
@@ -1131,7 +1130,7 @@ public:
 
     SimplePipeline &sendToStdOut(bool colorize = false);
     SimplePipeline &sendToStdErr(bool colorize = false);
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
     SimplePipeline &sendToSyslog();
 #endif
 #ifdef QTLOGGER_SDJOURNAL
@@ -1755,11 +1754,13 @@ using WinDebugSinkPtr = QSharedPointer<WinDebugSink>;
 
 #endif
 
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
 
 // syslogsink.h
 
-#ifdef QTLOGGER_SYSLOG
+#include <QtGlobal>
+
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
 
 #include <QSharedPointer>
 
@@ -1784,7 +1785,7 @@ using SyslogSinkPtr = QSharedPointer<SyslogSink>;
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_SYSLOG
+#endif // Q_OS_UNIX && !Q_OS_ANDROID && !Q_OS_APPLE && __has_include(<syslog.h>)
 
 // end syslogsink.h
 
@@ -1996,7 +1997,7 @@ QVariantHash SysInfoAttrs::attributes(const LogMessage &lmsg)
 
 #endif
 
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
 
 #endif
 
@@ -2118,7 +2119,7 @@ void configure(Pipeline *pipeline, const QSettings &settings, const QString &gro
         *pipeline << PlatformStdSinkPtr::create();
     }
 
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
     const auto syslogIdent = settings.value(group + QStringLiteral("/syslog_ident")).toString();
     if (!syslogIdent.isEmpty()) {
 #    ifdef QTLOGGER_INTERNAL_DEBUG
@@ -3917,7 +3918,7 @@ bool Pipeline::process(LogMessage &lmsg)
 
 #endif
 
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
 
 #endif
 
@@ -4081,7 +4082,7 @@ SimplePipeline &SimplePipeline::sendToStdErr(bool colorize)
     return *this;
 }
 
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToSyslog()
 {
@@ -5140,7 +5141,9 @@ bool StdOutSink::isTty() const
 
 // syslogsink.cpp
 
-#ifdef QTLOGGER_SYSLOG
+#include <QtGlobal>
+
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
 
 #include <syslog.h>
 
@@ -5195,7 +5198,7 @@ void SyslogSink::send(const LogMessage &lmsg)
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_SYSLOG
+#endif // Q_OS_UNIX && !Q_OS_ANDROID && !Q_OS_APPLE && __has_include(<syslog.h>)
 
 // windebugsink.cpp
 

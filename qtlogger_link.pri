@@ -26,10 +26,6 @@ qtlogger_network {
     QT *= network
 }
 
-unix:!android {
-    DEFINES *= QTLOGGER_SYSLOG
-}
-
 isEmpty(QTLOGGER_TARGET) {
     QTLOGGER_TARGET = qtlogger
 }

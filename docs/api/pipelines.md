@@ -270,7 +270,7 @@ All methods return `SimplePipeline &` for chaining.
 | `sendToSignal(QObject *receiver, const char *method)` | Output via Qt signal |
 | `sendToHttp(const QString &url)` | HTTP endpoint (requires `QTLOGGER_NETWORK`) |
 | `sendToPlatformStdLog()` | Platform-native log output |
-| `sendToSyslog()` | Unix syslog (requires `QTLOGGER_SYSLOG`) |
+| `sendToSyslog()` | Unix syslog (non-Apple, non-Android, requires `syslog.h`) |
 | `sendToSdJournal()` | systemd journal (requires `QTLOGGER_SDJOURNAL`) |
 | `sendToAndroidLog()` | Android logcat (Android only) |
 | `sendToOsLog()` | macOS/iOS os_log (Apple only) |

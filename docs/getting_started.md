@@ -195,10 +195,9 @@ int main(int argc, char *argv[])
 | `QTLOGGER_INTERNAL_DEBUG` | Enables internal QtLogger diagnostics, including messages emitted while loading its configuration. The CMake option `QTLOGGER_INTERNAL_DEBUG` and the qmake flag `qtlogger_internal_debug` set this macro. |
 | `QTLOGGER_NO_THREAD` | Disables QtLogger threading support, including the dedicated logging thread and thread synchronization. Use it in single-threaded applications. |
 | `QTLOGGER_NETWORK` | Enables `HttpSink` for sending logs to HTTP endpoints and `HostInfoAttrs` for adding host information. Requires Qt Network. |
-| `QTLOGGER_SYSLOG` | Enables `SyslogSink` on platforms with Unix syslog. |
 | `QTLOGGER_SDJOURNAL` | Enables `SdJournalSink` for the systemd journal on Linux. Requires `libsystemd`. |
 
-When building the library, use the [build options](#build-options) so CMake or qmake can set the macros and include the corresponding sources and dependencies. CMake enables `QTLOGGER_SYSLOG` on Unix other than Apple platforms and Android. qmake enables it in its `unix:!android` scope.
+When building the library, use the [build options](#build-options) so CMake or qmake can set the macros and include the corresponding sources and dependencies.
 
 For header-only integration, define the feature macros before including `qtlogger.h`, or pass them as compile definitions to your application target. Use the same definitions in every translation unit that includes the header. When enabling network or journal support, also link Qt Network or `libsystemd`, respectively.
 

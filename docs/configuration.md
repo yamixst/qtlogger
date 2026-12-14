@@ -167,7 +167,7 @@ gQtLogger.installMessageHandler();  // Activate!
 | `sendToIODevice(device)` | Any QIODevice |
 | `sendToSignal(receiver, method)` | Qt signal/slot |
 | `sendToHttp(url)` | HTTP endpoint. Requires `QTLOGGER_NETWORK` |
-| `sendToSyslog()` | Unix syslog. Requires `QTLOGGER_SYSLOG` |
+| `sendToSyslog()` | Unix syslog (non-Apple, non-Android, requires `syslog.h`) |
 | `sendToSdJournal()` | systemd journal. Requires `QTLOGGER_SDJOURNAL` |
 | `sendToPlatformStdLog()` | Platform-native log (logcat, os_log, or stderr) |
 | `sendToWinDebug()` | Windows debug output. Windows only |

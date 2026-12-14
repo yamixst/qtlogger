@@ -54,7 +54,7 @@
 #    include "sinks/androidlogsink.h"
 #endif
 
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
 #    include "sinks/syslogsink.h"
 #endif
 

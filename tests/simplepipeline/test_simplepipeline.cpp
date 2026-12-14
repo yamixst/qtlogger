@@ -69,7 +69,7 @@ private slots:
     void testSendToFileWithRotation();
     void testSendToIODevice();
     void testSendToSignal();
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
     void testSendToSyslog();
 #endif
 #ifdef QTLOGGER_SDJOURNAL
@@ -563,7 +563,7 @@ void TestSimplePipeline::testSendToFileWithRotation()
     QVERIFY(result);
 }
 
-#ifdef QTLOGGER_SYSLOG
+#if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE) && __has_include(<syslog.h>)
 void TestSimplePipeline::testSendToSyslog()
 {
     // This test mainly checks that the method doesn't crash
