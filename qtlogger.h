@@ -852,14 +852,20 @@ inline QList<QPair<QByteArray, QByteArray>> sentryHeaders()
 
 // rotatingfilesink.h
 
+#define QTLOGGER_HAS_ROTATINGFILESINK
+
 #include <QScopedPointer>
 #include <QSharedPointer>
 
 // filesink.h
 
+#define QTLOGGER_HAS_FILESINK
+
 #include <QSharedPointer>
 
 // iodevicesink.h
+
+#define QTLOGGER_HAS_IODEVICESINK
 
 #include <QIODevice>
 #include <QSharedPointer>
@@ -1427,6 +1433,8 @@ constexpr char PrettyMessagePattern[] = "%{time dd.MM.yyyy hh:mm:ss.zzz} "
 
 // stderrsink.h
 
+#define QTLOGGER_HAS_STDERRSINK
+
 #include <QSharedPointer>
 
 // coloredconsole.h
@@ -1499,6 +1507,8 @@ using StdErrSinkPtr = QSharedPointer<StdErrSink>;
 
 #ifdef Q_OS_ANDROID
 
+#define QTLOGGER_HAS_ANDROIDLOGSINK
+
 #include <QSharedPointer>
 
 namespace QtLogger {
@@ -1526,6 +1536,8 @@ using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
 #include <QtGlobal>
 
 #ifdef Q_OS_APPLE
+
+#define QTLOGGER_HAS_APPLEOSLOGSINK
 
 #include <QSharedPointer>
 
@@ -1565,6 +1577,8 @@ using PlatformStdSinkPtr = QSharedPointer<PlatformStdSink>;
 
 // signalsink.h
 
+#define QTLOGGER_HAS_SIGNALSINK
+
 #include <QObject>
 
 namespace QtLogger {
@@ -1589,6 +1603,8 @@ using SignalSinkPtr = QSharedPointer<SignalSink>;
 // end signalsink.h
 
 // stdoutsink.h
+
+#define QTLOGGER_HAS_STDOUTSINK
 
 #include <QSharedPointer>
 
@@ -1675,6 +1691,8 @@ using HostInfoAttrsPtr = QSharedPointer<HostInfoAttrs>;
 
 #ifdef QTLOGGER_NETWORK
 
+#define QTLOGGER_HAS_HTTPSINK
+
 #include <QNetworkRequest>
 #include <QSharedPointer>
 #include <QPointer>
@@ -1726,6 +1744,8 @@ using HttpSinkPtr = QSharedPointer<HttpSink>;
 
 #ifdef Q_OS_WIN
 
+#define QTLOGGER_HAS_WINDEBUGSINK
+
 #include <QSharedPointer>
 
 namespace QtLogger {
@@ -1762,6 +1782,8 @@ using WinDebugSinkPtr = QSharedPointer<WinDebugSink>;
 
 #if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
 
+#define QTLOGGER_HAS_SYSLOGSINK
+
 #include <QSharedPointer>
 
 // Syslog options
@@ -1796,6 +1818,8 @@ using SyslogSinkPtr = QSharedPointer<SyslogSink>;
 // sdjournalsink.h
 
 #ifdef QTLOGGER_SDJOURNAL
+
+#define QTLOGGER_HAS_SDJOURNALSINK
 
 #include <QSharedPointer>
 

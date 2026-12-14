@@ -5,6 +5,8 @@
 
 #ifdef QTLOGGER_SDJOURNAL
 
+#define QTLOGGER_HAS_SDJOURNALSINK
+
 #include <QSharedPointer>
 
 #include "../sink.h"

@@ -7,6 +7,8 @@
 
 #if defined(Q_OS_UNIX) && !defined(Q_OS_ANDROID) && !defined(Q_OS_APPLE)
 
+#define QTLOGGER_HAS_SYSLOGSINK
+
 #include <QSharedPointer>
 
 #include "../logger_global.h"

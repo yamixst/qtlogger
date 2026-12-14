@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_ROTATINGFILESINK
+
 #include <QScopedPointer>
 #include <QSharedPointer>
 

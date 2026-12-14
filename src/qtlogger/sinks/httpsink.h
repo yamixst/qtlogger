@@ -5,6 +5,8 @@
 
 #ifdef QTLOGGER_NETWORK
 
+#define QTLOGGER_HAS_HTTPSINK
+
 #include <QNetworkRequest>
 #include <QSharedPointer>
 #include <QPointer>

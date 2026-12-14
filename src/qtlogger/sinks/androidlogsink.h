@@ -7,6 +7,8 @@
 
 #ifdef Q_OS_ANDROID
 
+#define QTLOGGER_HAS_ANDROIDLOGSINK
+
 #include <QSharedPointer>
 
 #include "../sink.h"

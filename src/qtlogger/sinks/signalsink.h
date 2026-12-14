@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_SIGNALSINK
+
 #include <QObject>
 
 #include "../logger_global.h"

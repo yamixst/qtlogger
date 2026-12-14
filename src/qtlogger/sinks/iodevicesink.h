@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_IODEVICESINK
+
 #include <QIODevice>
 #include <QSharedPointer>
 

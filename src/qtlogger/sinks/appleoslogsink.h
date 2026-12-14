@@ -7,6 +7,8 @@
 
 #ifdef Q_OS_APPLE
 
+#define QTLOGGER_HAS_APPLEOSLOGSINK
+
 #include <QSharedPointer>
 
 #include "../sink.h"

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_STDOUTSINK
+
 #include <QSharedPointer>
 
 #include "../logger_global.h"

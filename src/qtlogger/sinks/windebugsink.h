@@ -4,6 +4,8 @@
 
 #ifdef Q_OS_WIN
 
+#define QTLOGGER_HAS_WINDEBUGSINK
+
 #include <QSharedPointer>
 
 #include "../logger_global.h"
