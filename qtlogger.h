@@ -11,7 +11,6 @@
 
 #pragma once
 
-// #define QTLOGGER_ANDROIDLOG
 // #define QTLOGGER_NETWORK
 // #define QTLOGGER_NO_THREAD
 // #define QTLOGGER_SDJOURNAL
@@ -1150,7 +1149,7 @@ public:
 #ifdef Q_OS_WIN
     SimplePipeline &sendToWinDebug();
 #endif
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
     SimplePipeline &sendToAndroidLog();
 #endif
 #ifdef Q_OS_APPLE
@@ -1493,11 +1492,13 @@ using StdErrSinkPtr = QSharedPointer<StdErrSink>;
 
 // end stderrsink.h
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 
 // androidlogsink.h
 
-#ifdef QTLOGGER_ANDROIDLOG
+#include <QtGlobal>
+
+#ifdef Q_OS_ANDROID
 
 #include <QSharedPointer>
 
@@ -1513,7 +1514,7 @@ using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_ANDROIDLOG
+#endif // Q_OS_ANDROID
 
 // end androidlogsink.h
 
@@ -1549,7 +1550,7 @@ using AppleOSLogSinkPtr = QSharedPointer<AppleOSLogSink>;
 
 namespace QtLogger {
 
-#if defined(QTLOGGER_ANDROIDLOG)
+#if defined(Q_OS_ANDROID)
 using PlatformStdSink = AndroidLogSink;
 #elif defined(Q_OS_APPLE)
 using PlatformStdSink = AppleOSLogSink;
@@ -1750,7 +1751,7 @@ using WinDebugSinkPtr = QSharedPointer<WinDebugSink>;
 
 #endif
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 
 #endif
 
@@ -2007,7 +2008,7 @@ QVariantHash SysInfoAttrs::attributes(const LogMessage &lmsg)
 
 #endif
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 
 #endif
 
@@ -3920,7 +3921,7 @@ bool Pipeline::process(LogMessage &lmsg)
 
 #endif
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 
 #endif
 
@@ -4166,7 +4167,7 @@ SimplePipeline &SimplePipeline::sendToWinDebug()
 }
 #endif
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToAndroidLog()
 {
@@ -4232,7 +4233,9 @@ void SimplePipeline::flush()
 
 // androidlogsink.cpp
 
-#ifdef QTLOGGER_ANDROIDLOG
+#include <QtGlobal>
+
+#ifdef Q_OS_ANDROID
 
 #include <android/log.h>
 
@@ -4268,7 +4271,7 @@ void AndroidLogSink::send(const LogMessage &lmsg)
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_ANDROIDLOG
+#endif // Q_OS_ANDROID
 
 // appleoslogsink.cpp
 

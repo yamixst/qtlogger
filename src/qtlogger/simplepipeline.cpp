@@ -35,7 +35,7 @@
 #    include "sinks/syslogsink.h"
 #endif
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 #    include "sinks/androidlogsink.h"
 #endif
 
@@ -281,7 +281,7 @@ SimplePipeline &SimplePipeline::sendToWinDebug()
 }
 #endif
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToAndroidLog()
 {

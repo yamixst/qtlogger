@@ -81,7 +81,7 @@ private slots:
 #ifdef Q_OS_WIN
     void testSendToWinDebug();
 #endif
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
     void testSendToAndroidLog();
 #endif
 #ifdef Q_OS_APPLE
@@ -867,7 +867,7 @@ void TestSimplePipeline::testSendToSignal()
     QCOMPARE(arguments.at(0).value<LogMessage>().message(), QString("Second signal message"));
 }
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 void TestSimplePipeline::testSendToAndroidLog()
 {
     SimplePipeline pipeline;

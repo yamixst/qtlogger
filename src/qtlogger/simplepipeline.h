@@ -63,7 +63,7 @@ public:
 #ifdef Q_OS_WIN
     SimplePipeline &sendToWinDebug();
 #endif
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
     SimplePipeline &sendToAndroidLog();
 #endif
 #ifdef Q_OS_APPLE

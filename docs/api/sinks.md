@@ -750,7 +750,7 @@ gQtLogger.installMessageHandler();
 
 Sends log messages to Android logcat.
 
-> **Note**: Automatically available on Android (`QTLOGGER_ANDROIDLOG` is auto-defined).
+> **Note**: Only available on Android (`Q_OS_ANDROID`).
 
 #### Inheritance
 
@@ -900,7 +900,7 @@ A type alias that resolves to the platform-appropriate sink.
 #### Definition
 
 ```cpp
-#if defined(QTLOGGER_ANDROIDLOG)
+#if defined(Q_OS_ANDROID)
 using PlatformStdSink = AndroidLogSink;
 #elif defined(Q_OS_APPLE)
 using PlatformStdSink = AppleOSLogSink;

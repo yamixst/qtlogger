@@ -193,10 +193,6 @@ if(QTLOGGER_NETWORK)
     target_compile_definitions(qtlogger PUBLIC QTLOGGER_NETWORK)
 endif()
 
-if(ANDROID)
-    target_compile_definitions(qtlogger PUBLIC QTLOGGER_ANDROIDLOG)
-endif()
-
 if(UNIX AND NOT APPLE AND NOT ANDROID)
     target_compile_definitions(qtlogger PUBLIC QTLOGGER_SYSLOG)
 endif()

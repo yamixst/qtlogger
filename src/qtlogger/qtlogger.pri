@@ -41,7 +41,6 @@ macos | ios {
 }
 
 linux:android {
-    DEFINES *= QTLOGGER_ANDROIDLOG
     SOURCES += $$PWD/sinks/androidlogsink.cpp
     HEADERS += $$PWD/sinks/androidlogsink.h
 }

@@ -50,7 +50,7 @@
 #    include "sinks/appleoslogsink.h"
 #endif
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 #    include "sinks/androidlogsink.h"
 #endif
 

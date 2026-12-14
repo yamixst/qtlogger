@@ -1,7 +1,9 @@
 // Copyright (C) 2024 Mikhail Yatsenko <mikhail.yatsenko@gmail.com>
 // SPDX-License-Identifier: MIT
 
-#ifdef QTLOGGER_ANDROIDLOG
+#include <QtGlobal>
+
+#ifdef Q_OS_ANDROID
 
 #include "androidlogsink.h"
 
@@ -39,4 +41,4 @@ void AndroidLogSink::send(const LogMessage &lmsg)
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_ANDROIDLOG
+#endif // Q_OS_ANDROID

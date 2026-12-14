@@ -26,10 +26,6 @@ qtlogger_network {
     QT *= network
 }
 
-linux:android {
-    DEFINES *= QTLOGGER_ANDROIDLOG
-}
-
 unix:!android {
     DEFINES *= QTLOGGER_SYSLOG
 }

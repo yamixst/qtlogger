@@ -197,9 +197,8 @@ int main(int argc, char *argv[])
 | `QTLOGGER_NETWORK` | Enables `HttpSink` for sending logs to HTTP endpoints and `HostInfoAttrs` for adding host information. Requires Qt Network. |
 | `QTLOGGER_SYSLOG` | Enables `SyslogSink` on platforms with Unix syslog. |
 | `QTLOGGER_SDJOURNAL` | Enables `SdJournalSink` for the systemd journal on Linux. Requires `libsystemd`. |
-| `QTLOGGER_ANDROIDLOG` | Enables `AndroidLogSink` for Android logcat. |
 
-When building the library, use the [build options](#build-options) so CMake or qmake can set the macros and include the corresponding sources and dependencies. Both build systems enable `QTLOGGER_ANDROIDLOG` on Android. CMake enables `QTLOGGER_SYSLOG` on Unix other than Apple platforms and Android. qmake enables it in its `unix:!android` scope.
+When building the library, use the [build options](#build-options) so CMake or qmake can set the macros and include the corresponding sources and dependencies. CMake enables `QTLOGGER_SYSLOG` on Unix other than Apple platforms and Android. qmake enables it in its `unix:!android` scope.
 
 For header-only integration, define the feature macros before including `qtlogger.h`, or pass them as compile definitions to your application target. Use the same definitions in every translation unit that includes the header. When enabling network or journal support, also link Qt Network or `libsystemd`, respectively.
 

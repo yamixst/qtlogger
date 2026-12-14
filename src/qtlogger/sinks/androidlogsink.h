@@ -3,7 +3,9 @@
 
 #pragma once
 
-#ifdef QTLOGGER_ANDROIDLOG
+#include <QtGlobal>
+
+#ifdef Q_OS_ANDROID
 
 #include <QSharedPointer>
 
@@ -22,4 +24,4 @@ using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_ANDROIDLOG
+#endif // Q_OS_ANDROID

@@ -7,7 +7,7 @@
 
 #include "stderrsink.h"
 
-#ifdef QTLOGGER_ANDROIDLOG
+#ifdef Q_OS_ANDROID
 #    include "androidlogsink.h"
 #endif
 
@@ -17,7 +17,7 @@
 
 namespace QtLogger {
 
-#if defined(QTLOGGER_ANDROIDLOG)
+#if defined(Q_OS_ANDROID)
 using PlatformStdSink = AndroidLogSink;
 #elif defined(Q_OS_APPLE)
 using PlatformStdSink = AppleOSLogSink;
