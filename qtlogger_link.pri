@@ -27,7 +27,7 @@ qtlogger_network {
 }
 
 macos | ios {
-    DEFINES *= QTLOGGER_OSLOG
+    DEFINES *= QTLOGGER_APPLE_OSLOG
 }
 
 linux:android {

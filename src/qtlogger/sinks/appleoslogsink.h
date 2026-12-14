@@ -3,7 +3,7 @@
 
 #pragma once
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 
 #include <QSharedPointer>
 
@@ -12,14 +12,14 @@
 
 namespace QtLogger {
 
-class QTLOGGER_EXPORT OslogSink : public Sink
+class QTLOGGER_EXPORT AppleOSLogSink : public Sink
 {
 public:
     void send(const LogMessage &lmsg);
 };
 
-using OslogSinkPtr = QSharedPointer<OslogSink>;
+using AppleOSLogSinkPtr = QSharedPointer<AppleOSLogSink>;
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_OSLOG
+#endif // QTLOGGER_APPLE_OSLOG

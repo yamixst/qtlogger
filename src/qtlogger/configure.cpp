@@ -35,8 +35,8 @@
 #    include "sinks/sdjournalsink.h"
 #endif
 
-#ifdef QTLOGGER_OSLOG
-#    include "sinks/oslogsink.h"
+#ifdef QTLOGGER_APPLE_OSLOG
+#    include "sinks/appleoslogsink.h"
 #endif
 
 #ifdef QTLOGGER_ANDROIDLOG

@@ -1,9 +1,9 @@
 // Copyright (C) 2024 Mikhail Yatsenko <mikhail.yatsenko@gmail.com>
 // SPDX-License-Identifier: MIT
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 
-#include "oslogsink.h"
+#include "appleoslogsink.h"
 
 #include <os/log.h>
 
@@ -12,7 +12,7 @@
 namespace QtLogger {
 
 QTLOGGER_DECL_SPEC
-void OslogSink::send(const LogMessage &lmsg)
+void AppleOSLogSink::send(const LogMessage &lmsg)
 {
     auto customLog = os_log_create(qPrintable(QCoreApplication::applicationName()),
                                    qPrintable(lmsg.category()));
@@ -41,4 +41,4 @@ void OslogSink::send(const LogMessage &lmsg)
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_OSLOG
+#endif // QTLOGGER_APPLE_OSLOG

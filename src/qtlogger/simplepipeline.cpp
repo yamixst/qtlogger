@@ -39,8 +39,8 @@
 #    include "sinks/androidlogsink.h"
 #endif
 
-#ifdef QTLOGGER_OSLOG
-#    include "sinks/oslogsink.h"
+#ifdef QTLOGGER_APPLE_OSLOG
+#    include "sinks/appleoslogsink.h"
 #endif
 
 #ifdef QTLOGGER_SDJOURNAL
@@ -290,11 +290,11 @@ SimplePipeline &SimplePipeline::sendToAndroidLog()
 }
 #endif
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToOsLog()
 {
-    append(OslogSinkPtr::create());
+    append(AppleOSLogSinkPtr::create());
     return *this;
 }
 #endif

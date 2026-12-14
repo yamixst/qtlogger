@@ -11,16 +11,16 @@
 #    include "androidlogsink.h"
 #endif
 
-#ifdef QTLOGGER_OSLOG
-#    include "oslogsink.h"
+#ifdef QTLOGGER_APPLE_OSLOG
+#    include "appleoslogsink.h"
 #endif
 
 namespace QtLogger {
 
 #if defined(QTLOGGER_ANDROIDLOG)
 using PlatformStdSink = AndroidLogSink;
-#elif defined(QTLOGGER_OSLOG)
-using PlatformStdSink = OslogSink;
+#elif defined(QTLOGGER_APPLE_OSLOG)
+using PlatformStdSink = AppleOSLogSink;
 #else
 using PlatformStdSink = StdErrSink;
 #endif

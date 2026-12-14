@@ -24,7 +24,7 @@ Sinks are handlers that output formatted log messages to various destinations. T
   - [SdJournalSink](#sdjournalsink)
 - [Platform-Specific Sinks](#platform-specific-sinks)
   - [AndroidLogSink](#androidlogsink)
-  - [OslogSink](#oslogsink)
+  - [AppleOSLogSink](#appleoslogsink)
   - [WinDebugSink](#windebugsink)
   - [PlatformStdSink](#platformstdsink)
 - [Other Sinks](#other-sinks)
@@ -796,24 +796,24 @@ gQtLogger.installMessageHandler();
 
 ---
 
-### OslogSink
+### AppleOSLogSink
 
 Sends log messages to macOS/iOS unified logging system (os_log).
 
-> **Note**: Automatically available on Apple platforms (`QTLOGGER_OSLOG` is auto-defined).
+> **Note**: Automatically available on Apple platforms (`QTLOGGER_APPLE_OSLOG` is auto-defined).
 
 #### Inheritance
 
 ```
 Handler
 └── Sink
-    └── OslogSink
+    └── AppleOSLogSink
 ```
 
 #### Constructor
 
 ```cpp
-OslogSink();
+AppleOSLogSink();
 ```
 
 #### os_log Type Mapping
@@ -902,8 +902,8 @@ A type alias that resolves to the platform-appropriate sink.
 ```cpp
 #if defined(QTLOGGER_ANDROIDLOG)
 using PlatformStdSink = AndroidLogSink;
-#elif defined(QTLOGGER_OSLOG)
-using PlatformStdSink = OslogSink;
+#elif defined(QTLOGGER_APPLE_OSLOG)
+using PlatformStdSink = AppleOSLogSink;
 #else
 using PlatformStdSink = StdErrSink;
 #endif

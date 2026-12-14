@@ -12,9 +12,9 @@
 #pragma once
 
 // #define QTLOGGER_ANDROIDLOG
+// #define QTLOGGER_APPLE_OSLOG
 // #define QTLOGGER_NETWORK
 // #define QTLOGGER_NO_THREAD
-// #define QTLOGGER_OSLOG
 // #define QTLOGGER_SDJOURNAL
 // #define QTLOGGER_SYSLOG
 
@@ -1154,7 +1154,7 @@ public:
 #ifdef QTLOGGER_ANDROIDLOG
     SimplePipeline &sendToAndroidLog();
 #endif
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
     SimplePipeline &sendToOsLog();
 #endif
 
@@ -1520,29 +1520,29 @@ using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
 
 #endif
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 
-// oslogsink.h
+// appleoslogsink.h
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 
 #include <QSharedPointer>
 
 namespace QtLogger {
 
-class QTLOGGER_EXPORT OslogSink : public Sink
+class QTLOGGER_EXPORT AppleOSLogSink : public Sink
 {
 public:
     void send(const LogMessage &lmsg);
 };
 
-using OslogSinkPtr = QSharedPointer<OslogSink>;
+using AppleOSLogSinkPtr = QSharedPointer<AppleOSLogSink>;
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_OSLOG
+#endif // QTLOGGER_APPLE_OSLOG
 
-// end oslogsink.h
+// end appleoslogsink.h
 
 #endif
 
@@ -1550,8 +1550,8 @@ namespace QtLogger {
 
 #if defined(QTLOGGER_ANDROIDLOG)
 using PlatformStdSink = AndroidLogSink;
-#elif defined(QTLOGGER_OSLOG)
-using PlatformStdSink = OslogSink;
+#elif defined(QTLOGGER_APPLE_OSLOG)
+using PlatformStdSink = AppleOSLogSink;
 #else
 using PlatformStdSink = StdErrSink;
 #endif
@@ -1745,7 +1745,7 @@ using WinDebugSinkPtr = QSharedPointer<WinDebugSink>;
 
 #endif
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 
 #endif
 
@@ -2002,7 +2002,7 @@ QVariantHash SysInfoAttrs::attributes(const LogMessage &lmsg)
 
 #endif
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 
 #endif
 
@@ -3923,7 +3923,7 @@ bool Pipeline::process(LogMessage &lmsg)
 
 #endif
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 
 #endif
 
@@ -4174,11 +4174,11 @@ SimplePipeline &SimplePipeline::sendToAndroidLog()
 }
 #endif
 
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToOsLog()
 {
-    append(OslogSinkPtr::create());
+    append(AppleOSLogSinkPtr::create());
     return *this;
 }
 #endif
@@ -4268,6 +4268,48 @@ void AndroidLogSink::send(const LogMessage &lmsg)
 } // namespace QtLogger
 
 #endif // QTLOGGER_ANDROIDLOG
+
+// appleoslogsink.cpp
+
+#ifdef QTLOGGER_APPLE_OSLOG
+
+#include <os/log.h>
+
+#include <QCoreApplication>
+
+namespace QtLogger {
+
+QTLOGGER_DECL_SPEC
+void AppleOSLogSink::send(const LogMessage &lmsg)
+{
+    auto customLog = os_log_create(qPrintable(QCoreApplication::applicationName()),
+                                   qPrintable(lmsg.category()));
+
+    auto type = OS_LOG_TYPE_DEBUG;
+    switch (lmsg.type()) {
+    case QtDebugMsg:
+        type = OS_LOG_TYPE_DEBUG;
+        break;
+    case QtInfoMsg:
+        type = OS_LOG_TYPE_INFO;
+        break;
+    case QtWarningMsg:
+        type = OS_LOG_TYPE_ERROR;
+        break;
+    case QtCriticalMsg:
+        type = OS_LOG_TYPE_FAULT;
+        break;
+    case QtFatalMsg:
+        type = OS_LOG_TYPE_FAULT;
+        break;
+    };
+
+    os_log_with_type(customLog, type, "%s", qPrintable(lmsg.message()));
+}
+
+} // namespace QtLogger
+
+#endif // QTLOGGER_APPLE_OSLOG
 
 // coloredconsole.cpp
 
@@ -4596,48 +4638,6 @@ void IODeviceSink::setDevice(const QIODevicePtr &device)
 }
 
 } // namespace QtLogger
-
-// oslogsink.cpp
-
-#ifdef QTLOGGER_OSLOG
-
-#include <os/log.h>
-
-#include <QCoreApplication>
-
-namespace QtLogger {
-
-QTLOGGER_DECL_SPEC
-void OslogSink::send(const LogMessage &lmsg)
-{
-    auto customLog = os_log_create(qPrintable(QCoreApplication::applicationName()),
-                                   qPrintable(lmsg.category()));
-
-    auto type = OS_LOG_TYPE_DEBUG;
-    switch (lmsg.type()) {
-    case QtDebugMsg:
-        type = OS_LOG_TYPE_DEBUG;
-        break;
-    case QtInfoMsg:
-        type = OS_LOG_TYPE_INFO;
-        break;
-    case QtWarningMsg:
-        type = OS_LOG_TYPE_ERROR;
-        break;
-    case QtCriticalMsg:
-        type = OS_LOG_TYPE_FAULT;
-        break;
-    case QtFatalMsg:
-        type = OS_LOG_TYPE_FAULT;
-        break;
-    };
-
-    os_log_with_type(customLog, type, "%s", qPrintable(lmsg.message()));
-}
-
-} // namespace QtLogger
-
-#endif // QTLOGGER_OSLOG
 
 // rotatingfilesink.cpp
 

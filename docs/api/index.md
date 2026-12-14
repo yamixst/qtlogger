@@ -29,7 +29,7 @@ This section provides detailed documentation for all QtLogger classes and their 
   - `FileSink` / `RotatingFileSink` — File output
   - `HttpSink` — HTTP endpoint
   - `SyslogSink` / `SdJournalSink` — System logs
-  - `AndroidLogSink` / `OslogSink` — Mobile platforms
+  - `AndroidLogSink` / `AppleOSLogSink` — Mobile platforms
   - `SignalSink` — Qt signals
   - `WinDebugSink` — Windows debug output
 
@@ -90,7 +90,7 @@ Handler (abstract)
 │   ├── SyslogSink
 │   ├── SdJournalSink
 │   ├── AndroidLogSink
-│   ├── OslogSink
+│   ├── AppleOSLogSink
 │   ├── SignalSink
 │   └── WinDebugSink
 ├── Pipeline

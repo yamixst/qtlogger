@@ -139,8 +139,8 @@ if(WIN32)
 endif()
 
 if(APPLE)
-    list(APPEND QTLOGGER_SOURCES sinks/oslogsink.cpp)
-    list(APPEND QTLOGGER_HEADERS sinks/oslogsink.h)
+    list(APPEND QTLOGGER_SOURCES sinks/appleoslogsink.cpp)
+    list(APPEND QTLOGGER_HEADERS sinks/appleoslogsink.h)
 endif()
 
 if(ANDROID)
@@ -194,7 +194,7 @@ if(QTLOGGER_NETWORK)
 endif()
 
 if(APPLE)
-    target_compile_definitions(qtlogger PUBLIC QTLOGGER_OSLOG)
+    target_compile_definitions(qtlogger PUBLIC QTLOGGER_APPLE_OSLOG)
 endif()
 
 if(ANDROID)

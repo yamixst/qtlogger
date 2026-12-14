@@ -66,7 +66,7 @@ public:
 #ifdef QTLOGGER_ANDROIDLOG
     SimplePipeline &sendToAndroidLog();
 #endif
-#ifdef QTLOGGER_OSLOG
+#ifdef QTLOGGER_APPLE_OSLOG
     SimplePipeline &sendToOsLog();
 #endif
 
