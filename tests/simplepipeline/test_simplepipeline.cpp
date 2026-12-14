@@ -39,7 +39,7 @@ private slots:
     void testAddSeqNumber();
     void testAddAppInfo();
     void testAddAppUuid();
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HOSTINFOATTRS
     void testAddHostInfo();
 #endif
 
@@ -254,7 +254,7 @@ void TestSimplePipeline::testAddAppUuid()
     settings.sync();
 }
 
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HOSTINFOATTRS
 void TestSimplePipeline::testAddHostInfo()
 {
     m_pipeline->addHostInfo().append(m_mockSink);

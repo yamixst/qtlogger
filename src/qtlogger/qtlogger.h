@@ -37,9 +37,7 @@
 #include "sortedpipeline.h"
 #include "utils.h"
 
-#ifdef QTLOGGER_NETWORK
-#    include "attrhandlers/hostinfoattrs.h"
-#endif
+#include "attrhandlers/hostinfoattrs.h"
 
 #include "sinks/httpsink.h"
 #include "sinks/windebugsink.h"

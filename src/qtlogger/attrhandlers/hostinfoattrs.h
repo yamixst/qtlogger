@@ -2,6 +2,8 @@
 
 #ifdef QTLOGGER_NETWORK
 
+#define QTLOGGER_HAS_HOSTINFOATTRS
+
 #include <QSharedPointer>
 
 #include "../attrhandler.h"

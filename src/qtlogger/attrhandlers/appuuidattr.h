@@ -4,6 +4,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_APPUUIDATTR
+
 #include <QSharedPointer>
 
 #include "../attrhandler.h"

@@ -5,6 +5,7 @@
 
 #include "logger_global.h"
 #include "sortedpipeline.h"
+#include "attrhandlers/hostinfoattrs.h"
 #include "sinks/androidlogsink.h"
 #include "sinks/appleoslogsink.h"
 #include "sinks/httpsink.h"
@@ -30,7 +31,7 @@ public:
     SimplePipeline &addAppInfo();
     SimplePipeline &addAppUuid(const QString &name = QStringLiteral("app_uuid"));
     SimplePipeline &addSysInfo();
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HOSTINFOATTRS
     SimplePipeline &addHostInfo();
 #endif
     SimplePipeline &attrHandler(std::function<QVariantHash(const LogMessage &lmsg)> func);

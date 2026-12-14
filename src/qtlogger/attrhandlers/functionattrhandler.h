@@ -1,5 +1,7 @@
 #pragma once
 
+#define QTLOGGER_HAS_FUNCTIONATTRHANDLER
+
 #include <QSharedPointer>
 
 #include "../attrhandler.h"

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#define QTLOGGER_HAS_SYSINFOATTRS
+
 #include <QSharedPointer>
 
 #include "../attrhandler.h"

@@ -26,9 +26,7 @@
 #include "sinks/stdoutsink.h"
 #include "sinks/signalsink.h"
 
-#ifdef QTLOGGER_NETWORK
-#    include "attrhandlers/hostinfoattrs.h"
-#endif
+#include "attrhandlers/hostinfoattrs.h"
 
 #include "sinks/httpsink.h"
 #include "sinks/syslogsink.h"
@@ -67,7 +65,7 @@ SimplePipeline &SimplePipeline::addSysInfo()
     return *this;
 }
 
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HOSTINFOATTRS
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::addHostInfo()
 {

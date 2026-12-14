@@ -13,6 +13,7 @@
 
 // #define QTLOGGER_HAS_ANDROIDLOGSINK
 // #define QTLOGGER_HAS_APPLEOSLOGSINK
+// #define QTLOGGER_HAS_HOSTINFOATTRS
 // #define QTLOGGER_HAS_HTTPSINK
 // #define QTLOGGER_HAS_SDJOURNALSINK
 // #define QTLOGGER_HAS_SYSLOGSINK
@@ -301,6 +302,8 @@ using AttrHandlerPtr = QSharedPointer<AttrHandler>;
 
 // appinfoattrs.h
 
+#define QTLOGGER_HAS_APPINFOATTRS
+
 #include <QSharedPointer>
 
 namespace QtLogger {
@@ -323,6 +326,8 @@ using AppInfoAttrsPtr = QSharedPointer<AppInfoAttrs>;
 // end appinfoattrs.h
 
 // functionattrhandler.h
+
+#define QTLOGGER_HAS_FUNCTIONATTRHANDLER
 
 #include <QSharedPointer>
 
@@ -349,6 +354,8 @@ using FunctionAttrHandlerPtr = QSharedPointer<FunctionAttrHandler>;
 
 // seqnumberattr.h
 
+#define QTLOGGER_HAS_SEQNUMBERATTR
+
 #include <QSharedPointer>
 
 namespace QtLogger {
@@ -371,6 +378,8 @@ using SeqNumberAttrPtr = QSharedPointer<SeqNumberAttr>;
 // end seqnumberattr.h
 
 // sysinfoattrs.h
+
+#define QTLOGGER_HAS_SYSINFOATTRS
 
 #include <QSharedPointer>
 
@@ -1127,6 +1136,35 @@ using SortedPipelinePtr = QSharedPointer<SortedPipeline>;
 
 // end sortedpipeline.h
 
+// hostinfoattrs.h
+
+#ifdef QTLOGGER_NETWORK
+
+#define QTLOGGER_HAS_HOSTINFOATTRS
+
+#include <QSharedPointer>
+
+namespace QtLogger {
+
+class QTLOGGER_EXPORT HostInfoAttrs : public AttrHandler
+{
+public:
+    HostInfoAttrs();
+
+    QVariantHash attributes(const LogMessage &lmsg) override;
+
+private:
+    QVariantHash m_attrs;
+};
+
+using HostInfoAttrsPtr = QSharedPointer<HostInfoAttrs>;
+
+} // namespace QtLogger
+
+#endif // QTLOGGER_NETWORK
+
+// end hostinfoattrs.h
+
 // androidlogsink.h
 
 #include <QtGlobal>
@@ -1327,7 +1365,7 @@ public:
     SimplePipeline &addAppInfo();
     SimplePipeline &addAppUuid(const QString &name = QStringLiteral("app_uuid"));
     SimplePipeline &addSysInfo();
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HOSTINFOATTRS
     SimplePipeline &addHostInfo();
 #endif
     SimplePipeline &attrHandler(std::function<QVariantHash(const LogMessage &lmsg)> func);
@@ -1810,37 +1848,6 @@ QTLOGGER_EXPORT QString restorePreviousMessagePattern();
 
 // end utils.h
 
-#ifdef QTLOGGER_NETWORK
-
-// hostinfoattrs.h
-
-#ifdef QTLOGGER_NETWORK
-
-#include <QSharedPointer>
-
-namespace QtLogger {
-
-class QTLOGGER_EXPORT HostInfoAttrs : public AttrHandler
-{
-public:
-    HostInfoAttrs();
-
-    QVariantHash attributes(const LogMessage &lmsg) override;
-
-private:
-    QVariantHash m_attrs;
-};
-
-using HostInfoAttrsPtr = QSharedPointer<HostInfoAttrs>;
-
-} // namespace QtLogger
-
-#endif // QTLOGGER_NETWORK
-
-// end hostinfoattrs.h
-
-#endif
-
 // appinfoattrs.cpp
 
 #include <QCoreApplication>
@@ -1873,6 +1880,8 @@ QVariantHash AppInfoAttrs::attributes(const LogMessage &lmsg)
 // appuuidattr.h
 
 //
+
+#define QTLOGGER_HAS_APPUUIDATTR
 
 #include <QSharedPointer>
 
@@ -3918,10 +3927,6 @@ bool Pipeline::process(LogMessage &lmsg)
 
 #include <QCoreApplication>
 
-#ifdef QTLOGGER_NETWORK
-
-#endif
-
 namespace QtLogger {
 
 QTLOGGER_DECL_SPEC
@@ -3952,7 +3957,7 @@ SimplePipeline &SimplePipeline::addSysInfo()
     return *this;
 }
 
-#ifdef QTLOGGER_NETWORK
+#ifdef QTLOGGER_HAS_HOSTINFOATTRS
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::addHostInfo()
 {
