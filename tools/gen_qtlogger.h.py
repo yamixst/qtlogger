@@ -126,7 +126,7 @@ def main():
     options = set()
     for match in conditional_re.finditer(result_code):
         options.update(re.findall(r"\bQTLOGGER_\w+", match.group(2)))
-    options = sorted(options - internal_macros)
+    options = sorted(o for o in (options - internal_macros) if not o.startswith("QTLOGGER_HAS_"))
 
     with open(args.output, "w", encoding="utf-8") as file:
         file.write("// Copyright (C) 2024 Mikhail Yatsenko <mikhail.yatsenko@gmail.com>\n")
