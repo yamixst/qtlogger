@@ -134,9 +134,7 @@ class QtLoggerConan(ConanFile):
         if not self.options.shared:
             self.cpp_info.defines.append("QTLOGGER_STATIC")
 
-        if self.settings.os == "Macos":
-            self.cpp_info.defines.append("QTLOGGER_APPLE_OSLOG")
-        elif self.settings.os == "Android":
+        if self.settings.os == "Android":
             self.cpp_info.defines.append("QTLOGGER_ANDROIDLOG")
         elif self.settings.os in ["Linux", "FreeBSD"]:
             self.cpp_info.defines.append("QTLOGGER_SYSLOG")

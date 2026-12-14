@@ -800,7 +800,7 @@ gQtLogger.installMessageHandler();
 
 Sends log messages to macOS/iOS unified logging system (os_log).
 
-> **Note**: Automatically available on Apple platforms (`QTLOGGER_APPLE_OSLOG` is auto-defined).
+> **Note**: Only available on Apple platforms (`Q_OS_APPLE`).
 
 #### Inheritance
 
@@ -902,7 +902,7 @@ A type alias that resolves to the platform-appropriate sink.
 ```cpp
 #if defined(QTLOGGER_ANDROIDLOG)
 using PlatformStdSink = AndroidLogSink;
-#elif defined(QTLOGGER_APPLE_OSLOG)
+#elif defined(Q_OS_APPLE)
 using PlatformStdSink = AppleOSLogSink;
 #else
 using PlatformStdSink = StdErrSink;

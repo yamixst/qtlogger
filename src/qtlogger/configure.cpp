@@ -35,7 +35,7 @@
 #    include "sinks/sdjournalsink.h"
 #endif
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
 #    include "sinks/appleoslogsink.h"
 #endif
 

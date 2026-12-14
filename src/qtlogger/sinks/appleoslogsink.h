@@ -3,7 +3,9 @@
 
 #pragma once
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#include <QtGlobal>
+
+#ifdef Q_OS_APPLE
 
 #include <QSharedPointer>
 
@@ -22,4 +24,4 @@ using AppleOSLogSinkPtr = QSharedPointer<AppleOSLogSink>;
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_APPLE_OSLOG
+#endif // Q_OS_APPLE

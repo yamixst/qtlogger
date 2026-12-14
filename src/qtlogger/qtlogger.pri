@@ -36,7 +36,6 @@ windows {
 }
 
 macos | ios {
-    DEFINES *= QTLOGGER_APPLE_OSLOG
     SOURCES += $$PWD/sinks/appleoslogsink.cpp
     HEADERS += $$PWD/sinks/appleoslogsink.h
 }

@@ -193,10 +193,6 @@ if(QTLOGGER_NETWORK)
     target_compile_definitions(qtlogger PUBLIC QTLOGGER_NETWORK)
 endif()
 
-if(APPLE)
-    target_compile_definitions(qtlogger PUBLIC QTLOGGER_APPLE_OSLOG)
-endif()
-
 if(ANDROID)
     target_compile_definitions(qtlogger PUBLIC QTLOGGER_ANDROIDLOG)
 endif()

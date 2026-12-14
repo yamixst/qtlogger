@@ -84,7 +84,7 @@ private slots:
 #ifdef QTLOGGER_ANDROIDLOG
     void testSendToAndroidLog();
 #endif
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
     void testSendToOsLog();
 #endif
 
@@ -882,7 +882,7 @@ void TestSimplePipeline::testSendToAndroidLog()
 }
 #endif
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
 void TestSimplePipeline::testSendToOsLog()
 {
     SimplePipeline pipeline;

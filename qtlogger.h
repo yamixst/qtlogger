@@ -12,7 +12,6 @@
 #pragma once
 
 // #define QTLOGGER_ANDROIDLOG
-// #define QTLOGGER_APPLE_OSLOG
 // #define QTLOGGER_NETWORK
 // #define QTLOGGER_NO_THREAD
 // #define QTLOGGER_SDJOURNAL
@@ -1154,7 +1153,7 @@ public:
 #ifdef QTLOGGER_ANDROIDLOG
     SimplePipeline &sendToAndroidLog();
 #endif
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
     SimplePipeline &sendToOsLog();
 #endif
 
@@ -1520,11 +1519,13 @@ using AndroidLogSinkPtr = QSharedPointer<AndroidLogSink>;
 
 #endif
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
 
 // appleoslogsink.h
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#include <QtGlobal>
+
+#ifdef Q_OS_APPLE
 
 #include <QSharedPointer>
 
@@ -1540,7 +1541,7 @@ using AppleOSLogSinkPtr = QSharedPointer<AppleOSLogSink>;
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_APPLE_OSLOG
+#endif // Q_OS_APPLE
 
 // end appleoslogsink.h
 
@@ -1550,7 +1551,7 @@ namespace QtLogger {
 
 #if defined(QTLOGGER_ANDROIDLOG)
 using PlatformStdSink = AndroidLogSink;
-#elif defined(QTLOGGER_APPLE_OSLOG)
+#elif defined(Q_OS_APPLE)
 using PlatformStdSink = AppleOSLogSink;
 #else
 using PlatformStdSink = StdErrSink;
@@ -1745,7 +1746,7 @@ using WinDebugSinkPtr = QSharedPointer<WinDebugSink>;
 
 #endif
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
 
 #endif
 
@@ -2002,7 +2003,7 @@ QVariantHash SysInfoAttrs::attributes(const LogMessage &lmsg)
 
 #endif
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
 
 #endif
 
@@ -3923,7 +3924,7 @@ bool Pipeline::process(LogMessage &lmsg)
 
 #endif
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
 
 #endif
 
@@ -4174,7 +4175,7 @@ SimplePipeline &SimplePipeline::sendToAndroidLog()
 }
 #endif
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#ifdef Q_OS_APPLE
 QTLOGGER_DECL_SPEC
 SimplePipeline &SimplePipeline::sendToOsLog()
 {
@@ -4271,7 +4272,9 @@ void AndroidLogSink::send(const LogMessage &lmsg)
 
 // appleoslogsink.cpp
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#include <QtGlobal>
+
+#ifdef Q_OS_APPLE
 
 #include <os/log.h>
 
@@ -4309,7 +4312,7 @@ void AppleOSLogSink::send(const LogMessage &lmsg)
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_APPLE_OSLOG
+#endif // Q_OS_APPLE
 
 // coloredconsole.cpp
 

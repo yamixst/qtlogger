@@ -26,10 +26,6 @@ qtlogger_network {
     QT *= network
 }
 
-macos | ios {
-    DEFINES *= QTLOGGER_APPLE_OSLOG
-}
-
 linux:android {
     DEFINES *= QTLOGGER_ANDROIDLOG
 }

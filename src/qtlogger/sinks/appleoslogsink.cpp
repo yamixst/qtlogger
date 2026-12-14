@@ -1,7 +1,9 @@
 // Copyright (C) 2024 Mikhail Yatsenko <mikhail.yatsenko@gmail.com>
 // SPDX-License-Identifier: MIT
 
-#ifdef QTLOGGER_APPLE_OSLOG
+#include <QtGlobal>
+
+#ifdef Q_OS_APPLE
 
 #include "appleoslogsink.h"
 
@@ -41,4 +43,4 @@ void AppleOSLogSink::send(const LogMessage &lmsg)
 
 } // namespace QtLogger
 
-#endif // QTLOGGER_APPLE_OSLOG
+#endif // Q_OS_APPLE
